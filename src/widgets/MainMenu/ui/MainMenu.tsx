@@ -10,7 +10,13 @@ import { useEffect, useState } from 'react';
 import useMediaQuery from '@/shared/lib/adaptive/useMediaQuery';
 import { useTranslation } from 'react-i18next';
 import { AuthModalType } from '@/widgets/auth-modal/model/authModal.types';
-import AuthModal from '@/widgets/auth-modal/ui/AuthModal';
+import AuthModal from '@/widgets/auth-modal/ui/AuthModal/AuthModal';
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { selectAuthInitialized, selectAuthUser } from '@/features/auth/model/authSelector';
+import LogoutButton from '@/features/auth/logout/ui/LogoutButton';
+import AdminDashboard from '@/shared/ui/AdminDashboard/ui/AdminDashboard';
+import { selectAuthModalType } from '@/widgets/auth-modal/model/authModalSelector';
+import { closeAuthModalAction, openAuthModal } from '@/widgets/auth-modal/model/authModalSlice';
 
 function MainMenu({
   className = ''
@@ -19,9 +25,13 @@ function MainMenu({
 
   const { t } = useTranslation()
 
+  const dispatch = useAppDispatch()
+
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
-  const [AuthModalType, setAuthModalType] = useState<AuthModalType>(null);
+  const isInitialized = useAppSelector(selectAuthInitialized)
+  const user = useAppSelector(selectAuthUser)
+  const isAdmin = isInitialized && user?.role === 'admin'
 
   const isMobile = useMediaQuery('(max-width:530px)')
 
@@ -53,6 +63,7 @@ function MainMenu({
   }, []);
 
   const toggleMenu = (): void => {
+    
     setIsMenuOpen(prev => !prev)
   }
 
@@ -62,16 +73,18 @@ function MainMenu({
 
   const openLogin = (): void => {
     closeMenu()
-    setAuthModalType('login')
+
+    dispatch(openAuthModal({
+      type: 'login'
+    }))
   }
 
   const openSignup = (): void => {
     closeMenu()
-    setAuthModalType('signup')
-  }
 
-  const closeAuthModal = (): void => {
-    setAuthModalType(null)
+    dispatch(openAuthModal({
+      type: 'signup'
+    }))
   }
 
   const menuItems = (routes[0]?.children ?? []).filter(
@@ -125,12 +138,23 @@ function MainMenu({
           >
             {t('buttons.getConsultation')}
           </ButtonBasic>
-          {!isMobile && (
+
+          {!isMobile && !user && (
             <AuthHeader
               onLogin={openLogin}
               onSignup={openSignup}
             />
           )}
+
+          {isInitialized && user && (
+            <>
+              <span className={`${classMainMenu}__email-user`}>{user.email}</span>
+
+              <LogoutButton />
+            </>
+          )}
+
+          {isAdmin && (<AdminDashboard />)}
         </div>
 
         <MobileMenu
@@ -140,13 +164,7 @@ function MainMenu({
           color='var(--color-garay-900)'
         />
       </nav>
-
-      <AuthModal
-        type={AuthModalType}
-        onClose={closeAuthModal}
-      />
     </>
-
   );
 }
 

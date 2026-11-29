@@ -30,7 +30,7 @@ function PostsToolbar({
 
   const handleSearchChange = useCallback(
     (value: string): void => {
-      handleChange('seacrh', value)
+      handleChange('search', value)
     },
     [handleChange]
   )
@@ -48,7 +48,7 @@ function PostsToolbar({
         className={`${postsToolbar}__category`}
       />
       <Search
-        value={filters.seacrh}
+        value={filters.search}
         onChange={handleSearchChange}
         className={`${postsToolbar}__search`}
       />

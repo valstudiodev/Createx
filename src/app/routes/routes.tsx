@@ -5,6 +5,7 @@ import MainLayout from "@/widgets/MainLayout/ui/MainLayout";
 import ErrorPage from "@/pages/ErrorPage/ui/ErrorPage";
 import { routeMap } from "./routeMap";
 import { AppRoute } from "@/widgets/MainMenu/model/mainMenuTypes";
+import ProtectedRoute from "@/widgets/Auth/ProtectedRoute/ProtectedRoute";
 
 
 export const routes: AppRoute[] = [
@@ -135,9 +136,11 @@ export const routes: AppRoute[] = [
     path: 'admin',
     id: 'admin',
     element: (
-      <Suspense>
-        <LazyAdminLayout />
-      </Suspense>
+      <ProtectedRoute requiresAuth allowedRoles={['admin']}>
+        <Suspense>
+          <LazyAdminLayout />
+        </Suspense>
+      </ProtectedRoute>
     ),
     errorElement: <ErrorPage />,
     children: [

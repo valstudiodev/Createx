@@ -149,20 +149,10 @@ function useCourseCreateForm() {
         throw new Error('User is not authenticated.');
       }
 
-      const tokenResult = await user.getIdTokenResult(true);
-
-      console.log('Current user:', user.uid);
-      console.log('Admin claim:', tokenResult.claims.admin);
-      console.log('All claims:', tokenResult.claims);
-
-      if (tokenResult.claims.admin !== true) {
-        throw new Error('User does not have admin permissions.');
-      }
-
       await createCourse(payload);
 
       setCourseCreateStatus('success');
-      setFormValues(initialState);
+      setFormValues({ ...initialState });
     } catch (error) {
       setCourseCreateStatus('error');
 

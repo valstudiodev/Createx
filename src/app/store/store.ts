@@ -3,6 +3,7 @@ import courseReducer from "@/entities/course/model/courseSlice";
 import postReducer from "@/entities/post/model/postSlice";
 import eventReducer from "@/entities/event/model/eventSlice";
 import authReducer from "@/features/auth/model/authSlice";
+import authModalReducer from "@/widgets/auth-modal/model/authModalSlice";
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     posts: postReducer,
     events: eventReducer,
     auth: authReducer,
+    authModal: authModalReducer,
   }
 })
 

@@ -14,7 +14,7 @@ function BlogPage(): React.JSX.Element {
       <BlogsSection
         currentPage={currentPage}
         onChagePage={setCurrentPage}
-        itemsPerPage={9}
+        itemsPerPage={8}
       />
       <SubscribeSection variant='newsletter' />
     </Section>

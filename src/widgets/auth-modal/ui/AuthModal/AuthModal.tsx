@@ -1,5 +1,5 @@
 import { Modal } from '@/shared/ui';
-import { AuthModalType } from '../model/authModal.types';
+import { AuthModalType } from '../../model/authModal.types';
 import './authModal.scss';
 import LoginForm from '@/features/auth/login/ui/LoginForm/LoginForm';
 import SignupForm from '@/features/auth/signup/ui/SignupForm/SignupForm';

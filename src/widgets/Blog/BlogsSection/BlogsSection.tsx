@@ -59,13 +59,20 @@ function BlogsSection({
       ...prev,
       search: searchQuery
     }));
-  }, [searchQuery]);
+
+    onChagePage(1);
+  }, [searchQuery, onChagePage]);
 
   const totalPages = Math.ceil(filteredPosts.length / itemsPerPage)
 
   const startIndex = (currentPage - 1) * itemsPerPage
 
   const visiblePosts = filteredPosts.slice(startIndex, startIndex + itemsPerPage)
+
+  const handleFiltersChange = (newFilters: PostFilters): void => {
+    setFilters(newFilters);
+    onChagePage(1);
+  };
 
   if (postsLoading || !isLoaded) {
     return (
@@ -100,9 +107,7 @@ function BlogsSection({
 
         <PostsToolbar
           filters={filters}
-          onFiltersChange={(newFilter) => {
-            setFilters(newFilter)
-          }}
+          onFiltersChange={handleFiltersChange}
         />
 
         {visiblePosts.length > 0 ? (
