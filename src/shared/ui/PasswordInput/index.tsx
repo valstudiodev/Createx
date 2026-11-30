@@ -1,0 +1,1 @@
+export { default as PasswordInput } from '@/shared/ui/PasswordInput/ui/PasswordInput'

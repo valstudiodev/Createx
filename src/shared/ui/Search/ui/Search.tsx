@@ -69,22 +69,24 @@ export default function Search({
           </label>
         )}
 
-        <input
-          {...props}
-          id={inputId}
-          type="search"
-          className={`${search}__input`}
-          value={searchTerm}
-          placeholder={placeholder}
-          disabled={disabled}
-          onChange={handleChange}
-        />
+        <div className={`${search}__body`}>
+          <input
+            {...props}
+            id={inputId}
+            type="search"
+            className={`${search}__input`}
+            value={searchTerm}
+            placeholder={placeholder}
+            disabled={disabled}
+            onChange={handleChange}
+          />
 
-        <span
-          className={`${search}__icon ${search}__icon--icon-search`}
-          aria-hidden="true"
-        >
-        </span>
+          <span
+            className={`${search}__icon ${search}__icon--icon-search`}
+            aria-hidden="true"
+          >
+          </span>
+        </div>
 
         {searchTerm && !disabled && (
           <button

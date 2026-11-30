@@ -9,14 +9,11 @@ import MobileMenu from '@/shared/ui/MobileMenu/ui/MobileMenu';
 import { useEffect, useState } from 'react';
 import useMediaQuery from '@/shared/lib/adaptive/useMediaQuery';
 import { useTranslation } from 'react-i18next';
-import { AuthModalType } from '@/widgets/auth-modal/model/authModal.types';
-import AuthModal from '@/widgets/auth-modal/ui/AuthModal/AuthModal';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectAuthInitialized, selectAuthUser } from '@/features/auth/model/authSelector';
 import LogoutButton from '@/features/auth/logout/ui/LogoutButton';
 import AdminDashboard from '@/shared/ui/AdminDashboard/ui/AdminDashboard';
-import { selectAuthModalType } from '@/widgets/auth-modal/model/authModalSelector';
-import { closeAuthModalAction, openAuthModal } from '@/widgets/auth-modal/model/authModalSlice';
+import { openAuthModal } from '@/widgets/auth-modal/model/authModalSlice';
 
 function MainMenu({
   className = ''
@@ -63,7 +60,7 @@ function MainMenu({
   }, []);
 
   const toggleMenu = (): void => {
-    
+
     setIsMenuOpen(prev => !prev)
   }
 
@@ -87,7 +84,11 @@ function MainMenu({
     }))
   }
 
-  const menuItems = (routes[0]?.children ?? []).filter(
+  const mainLayoutRoute = routes[0]?.children?.find(
+    (route) => route.path === '/'
+  )
+
+  const menuItems = (mainLayoutRoute?.children ?? []).filter(
     (route) => route.meta?.isInMenu,
   );
 

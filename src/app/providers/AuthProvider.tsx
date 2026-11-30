@@ -25,11 +25,6 @@ function AuthProvider({
           return
         }
 
-        // const userRef = doc(db, 'users', firebaseUser.uid);
-        // const userSnapshot = await getDoc(userRef);
-
-        // const isAdmin = userSnapshot.exists() && userSnapshot.data().isAdmin === true
-
         const userRef = doc(db, 'users', firebaseUser.uid);
         const userSnapshot = await getDoc(userRef);
 

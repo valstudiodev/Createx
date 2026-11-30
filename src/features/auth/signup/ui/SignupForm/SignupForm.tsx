@@ -8,15 +8,19 @@ import { SignUpFormValues } from "@/features/auth/model/auth.types";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signupThunk } from "../../model/signupThunk";
 import './signupForm.scss';
+import { PasswordInput } from "@/shared/ui/PasswordInput";
+import AuthSwitcher, { AuthMode } from "@/shared/ui/AuthSwitcher/ui/AuthSwitcher";
 
 interface SignupFormProps {
   className?: string;
   onSuccess: () => void;
+  onSwitch: (mode: AuthMode) => void;
 }
 
 function SignupForm({
   className = '',
-  onSuccess
+  onSuccess,
+  onSwitch
 }: SignupFormProps): React.JSX.Element {
   const signupForm = 'signup-form'
 
@@ -79,15 +83,12 @@ function SignupForm({
       </div>
 
       <div className={`${signupForm}__field`}>
-        <label
-          className={`${signupForm}__label`}
-          htmlFor="password">Password</label>
-        <input
+        <PasswordInput
+          label="Password"
           id="password"
-          className={`${signupForm}__input`}
-          type="password"
-          {...register('password')}
-          aria-invalid={Boolean(errors.password)}
+          registration={register('password')}
+          autoComplete="current-password"
+          size={20}
         />
 
         {errors.password && (
@@ -96,44 +97,18 @@ function SignupForm({
       </div>
 
       <div className={`${signupForm}__field`}>
-        <label
-          className={`${signupForm}__label`}
-          htmlFor="confirm-password">Confirm Password</label>
-        <input
+        <PasswordInput
+          label="Confirm password"
           id="confirm-password"
-          className={`${signupForm}__input`}
-          type="password"
-          {...register('confirmPassword')}
-          aria-invalid={Boolean(errors.confirmPassword)}
+          registration={register('confirmPassword')}
+          autoComplete="new-password"
+          size={20}
         />
 
         {errors.confirmPassword && (
           <p className={`${signupForm}__error`}>{errors.confirmPassword?.message}</p>
         )}
       </div>
-
-      {/* <div className={`${signupForm}__field`}>
-        <input
-          className={`${signupForm}__checkbox`}
-          type="checkbox"
-        />
-        <label
-          className={`${signupForm}__label`}
-          htmlFor="">Remember me</label>
-
-        {authError && (
-          <p className={`${signupForm}__error`}></p>
-        )}
-      </div> */}
-
-      {/* <div className={`${signupForm}__field`}>
-        <label
-          className={`${signupForm}__label`}
-          htmlFor="">Full name</label>
-        <input
-          className={`${signupForm}__input`}
-          type="text" />
-      </div> */}
 
       {authError && (
         <p
@@ -151,6 +126,11 @@ function SignupForm({
       >
         {isSubmitting ? 'Signing up...' : 'Sign up'}
       </button>
+
+      <AuthSwitcher
+        mode='signup'
+        onSwitch={onSwitch}
+      />
     </form>
   );
 }

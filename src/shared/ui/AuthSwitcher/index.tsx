@@ -1,0 +1,1 @@
+export { default as AuthSwitcher } from '@/shared/ui/AuthSwitcher/ui/AuthSwitcher'

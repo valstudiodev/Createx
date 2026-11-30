@@ -1,0 +1,1 @@
+export { default as AuthModal } from '@/widgets/auth-modal/ui/AuthModal/AuthModal'

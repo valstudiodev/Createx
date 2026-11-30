@@ -12,7 +12,6 @@ function App(): React.JSX.Element {
   return (
     <AuthProvider>
       <RouterProvider router={router} />
-      <AuthModalHost />
     </AuthProvider>
   )
 }

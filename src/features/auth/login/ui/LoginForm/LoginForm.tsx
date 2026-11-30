@@ -1,21 +1,28 @@
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { LoginFormValues, loginSchema } from "../../model/loginSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 import { loginThunk } from "../../model/loginThunk";
 import { selectAuthError } from "@/features/auth/model/authSelector";
 import './loginForm.scss';
+import { PasswordInput } from "@/shared/ui/PasswordInput";
+import { AuthSwitcher } from "@/shared/ui/AuthSwitcher";
+import { AuthMode } from "@/shared/ui/AuthSwitcher/ui/AuthSwitcher";
 
 interface LoginFormProps {
   className?: string;
   onSuccess: () => void;
+  onSwitch: (mode: AuthMode) => void;
+  onForgotPassword: () => void;
 }
 
 function LoginForm({
   className = '',
-  onSuccess
+  onSuccess,
+  onSwitch,
+  onForgotPassword
 }: LoginFormProps): React.JSX.Element {
   const loginForm = 'login-form'
   const { t } = useTranslation()
@@ -78,37 +85,38 @@ function LoginForm({
         )}
       </div>
 
-      <div className={`${loginForm}__field`}>
-        <label
-          className={`${loginForm}__label`}
-          htmlFor="password">Passsword</label>
-        <input
-          className={`${loginForm}__input`}
-          type="password"
-          {...register('password')}
-          aria-invalid={Boolean(errors.password)}
-        />
-        {errors.password && (
-          <p className={`${loginForm}__error`}>
-            {errors.password?.message}
-          </p>
-        )}
-      </div>
+      <PasswordInput
+        label="Password"
+        id="password"
+        registration={register('password')}
+        autoComplete="current-password"
+        size={20}
+      />
 
       <div className={`${loginForm}__wrap`}>
-        <input
-          id="remember"
-          type="checkbox"
-          className={`${loginForm}__checkbox`}
-          aria-invalid={Boolean(errors.rememberMe)}
-          {...register('rememberMe')}
-        />
-        <label htmlFor="remember">Keep me signed in</label>
-        {errors.rememberMe && (
-          <p className={`${loginForm}__error`}>
-            {errors.rememberMe?.message}
-          </p>
-        )}
+        <div className={`${loginForm}__remember`}>
+          <input
+            id="remember"
+            type="checkbox"
+            className={`${loginForm}__checkbox`}
+            aria-invalid={Boolean(errors.rememberMe)}
+            {...register('rememberMe')}
+          />
+          <label htmlFor="remember">Keep me signed in</label>
+          {errors.rememberMe && (
+            <p className={`${loginForm}__error`}>
+              {errors.rememberMe?.message}
+            </p>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={onForgotPassword}
+          className="login-form__forgot"
+        >
+          Forgot password?
+        </button>
       </div>
 
       {authError && (
@@ -120,6 +128,7 @@ function LoginForm({
         </p>
       )}
 
+
       <button
         type="submit"
         className={`${loginForm}__btn`}
@@ -127,6 +136,11 @@ function LoginForm({
       >
         {isSubmitting ? 'Signing in...' : 'Sign in'}
       </button>
+
+      <AuthSwitcher
+        mode='login'
+        onSwitch={onSwitch}
+      />
     </form>
   );
 }

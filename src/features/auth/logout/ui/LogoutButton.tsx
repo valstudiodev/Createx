@@ -1,6 +1,5 @@
 import { useAppDispatch } from "@/app/store/hooks";
 import { LogOut } from "lucide-react";
-import { logout } from "../model/useLogout";
 import { logoutThunk } from "../model/logoutThunk";
 
 interface LogoutButtonProps {
