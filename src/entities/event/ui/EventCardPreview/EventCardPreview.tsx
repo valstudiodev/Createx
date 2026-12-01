@@ -25,9 +25,10 @@ function EventCardPreview({
   })
 
   return (
-    <article className={`${eventCardPreview}`}>
-      <Link
-        to={routeMap.eventDetails.navigate(event.id)}
+    <Link
+      to={routeMap.eventDetails.navigate(event.id)}
+      className={`${eventCardPreview}`}>
+      <div
         className={`${eventCardPreview}__link ${eventCardPreview}--${variant} ${className}`}>
         <div className={`${eventCardPreview}__top`}>
           <span className={`${eventCardPreview}__date`}>{formattedDate}</span>
@@ -43,11 +44,11 @@ function EventCardPreview({
             <span className={`${eventCardPreview}__type`}>{event.type}</span>
           </div>
         </div>
-      </Link>
+      </div>
       <div className={`${eventCardPreview}__actions`}>
         {actions}
       </div>
-    </article>
+    </Link>
   );
 }
 

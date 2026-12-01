@@ -18,15 +18,15 @@ function LectureSection(): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const dispatch = useAppDispatch()
+  // const dispatch = useAppDispatch()
 
   const latestEvents = useAppSelector(selectLatestEvents)
   const isLoading = useAppSelector(selectLatestEventsLoading)
   const error = useAppSelector(selectLatestEventsError)
 
-  useEffect(() => {
-    dispatch(fetchLatestEvents())
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(fetchLatestEvents())
+  // }, [dispatch]);
 
   if (isLoading) {
     return (
@@ -47,6 +47,11 @@ function LectureSection(): React.JSX.Element {
       <WarningMessage message='Latest events not found.' />
     )
   }
+
+  console.log({
+    isLoading,
+    error,
+  });
 
   return (
     <Section className={leactureSection}>

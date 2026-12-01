@@ -1,0 +1,1 @@
+export { default as ContentLoader } from '@/shared/ui/ContentLoader/ui/ContentLoader'

@@ -23,18 +23,18 @@ function FeaturedCourses({
 
   const { t } = useTranslation()
 
-  const dispatch = useAppDispatch()
+  // const dispatch = useAppDispatch()
 
-  const courses = useAppSelector(selectCourses)
+  // const courses = useAppSelector(selectCourses)
   const featuredCourses = useAppSelector(selectFeaturedCourses)
   const isLoading = useAppSelector(selectCoursesLoading)
   const error = useAppSelector(selectCoursesError)
 
-  useEffect(() => {
-    if (courses.length === 0) {
-      dispatch(fetchCourses())
-    }
-  }, [dispatch, courses.length]);
+  // useEffect(() => {
+  //   if (courses.length === 0) {
+  //     dispatch(fetchCourses())
+  //   }
+  // }, [dispatch, courses.length]);
 
   if (isLoading) {
     return (
@@ -57,6 +57,11 @@ function FeaturedCourses({
       <WarningMessage message='No featured courses available.' />
     )
   }
+
+  console.log({
+    isLoading,
+    error,
+  });
 
   return (
     <Section className={`${clFeaturedCourses} ${className}`}>

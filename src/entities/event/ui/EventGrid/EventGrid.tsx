@@ -45,8 +45,7 @@ function EventGrid({
                 event={event}
                 actions={
                   <ButtonBasic
-                    type='link'
-                    to={routeMap.eventDetails.navigate(event.id)}
+                    type='button'
                     variant='secondary'
                     className='event-card-btn'>
                     {t('buttons.viewMore')}
@@ -60,8 +59,7 @@ function EventGrid({
                 actions={
                   <ButtonBasic
                     variant='secondary'
-                    type='link'
-                    to={routeMap.eventDetails.navigate(event.id)}
+                    type='button'
                     className='event-card-btn'
                   >
                     {t('buttons.viewMore')}

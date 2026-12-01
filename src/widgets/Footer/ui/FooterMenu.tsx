@@ -18,6 +18,7 @@ function FooterMenu({
     <div className={`${footerMenu} ${className}`}>
       {footerColums.map((column) => (
         <FooterColumn
+          key={column.title}
           title={t(column.title)}
           items={column.items}
           className={`${footerMenu}__column`}

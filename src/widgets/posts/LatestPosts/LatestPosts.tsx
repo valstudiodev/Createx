@@ -23,15 +23,15 @@ function LatestPosts({
 
   const { t } = useTranslation()
 
-  const dispatch = useAppDispatch()
+  // const dispatch = useAppDispatch()
 
   const latestPosts = useAppSelector(selectLatestPosts)
   const isLoading = useAppSelector(selectLatestPostsLoading)
   const error = useAppSelector(selectLatestPostsError)
 
-  useEffect(() => {
-    dispatch(fetchLatestPosts())
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(fetchLatestPosts())
+  // }, [dispatch]);
 
   if (isLoading) {
     return (
@@ -52,6 +52,11 @@ function LatestPosts({
       <WarningMessage message='Latest posts sre not found.' />
     )
   }
+
+  console.log({
+    isLoading,
+    error,
+  });
 
   return (
     <Section className={`${clLatestPosts} ${className}`}>

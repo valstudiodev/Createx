@@ -7,13 +7,14 @@ function AboutContentList(): React.JSX.Element {
   return (
     <ul className={aboutContentList}>
       {aboutFeaturesData.map((item) => (
-        <div className={`${aboutContentList}__wrap`}>
+        <div
+          key={item.id}
+          className={`${aboutContentList}__wrap`}>
           <Icon
             name='icon'
             className={`${aboutContentList}__icon ${aboutContentList}__icon--icon-circle-check-big`}
           />
           <li
-            key={item.id}
             className={`${aboutContentList}__item`}
           >
             <p className={`${aboutContentList}__title`}>

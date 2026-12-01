@@ -1,0 +1,59 @@
+@use '@/shared/styles/settings/settings' as *;
+@use '@/shared/styles/abstracts/input-mixins' as *;
+@use '../../../../shared/styles/theme/lightTheme.scss' as *;
+
+.page-loader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+
+  &--overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+  }
+
+  &__progress {
+    width: 180px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #eee;
+  }
+
+  &__bar {
+    width: 40%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--color-primary);
+    animation: page-loader-progress 1.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: toRem(16);
+    color: var(--color-white);
+  }
+}
+
+@keyframes page-loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__bar {
+    animation: none;
+    transform: translateX(75%);
+  }
+}

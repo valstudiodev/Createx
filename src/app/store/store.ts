@@ -4,6 +4,7 @@ import postReducer from "@/entities/post/model/postSlice";
 import eventReducer from "@/entities/event/model/eventSlice";
 import authReducer from "@/features/auth/model/authSlice";
 import authModalReducer from "@/widgets/auth-modal/model/authModalSlice";
+import initializationReducer from "@/app/model/appInitialization/appInitializationSlice";
 
 export const store = configureStore({
   reducer: {
@@ -12,6 +13,7 @@ export const store = configureStore({
     events: eventReducer,
     auth: authReducer,
     authModal: authModalReducer,
+    initialization: initializationReducer,
   }
 })
 

@@ -14,7 +14,6 @@ import {
   LazyEventsPage,
   LazyHomePage,
   LazyPage404,
-  LazyRootLayout,
   LazySinglePostPage
 } from "./lazy-pages";
 import { createBrowserRouter } from "react-router";
@@ -24,6 +23,7 @@ import { routeMap } from "./routeMap";
 import { AppRoute } from "@/widgets/MainMenu/model/mainMenuTypes";
 import ProtectedRoute from "@/widgets/Auth/ProtectedRoute/ProtectedRoute";
 import RootLayout from "@/widgets/RootLayout/ui/RootLayout";
+import { ContentLoader } from "@/shared/ui/ContentLoader";
 
 
 export const routes: AppRoute[] = [
@@ -40,7 +40,7 @@ export const routes: AppRoute[] = [
             index: true,
             id: 'home-page',
             element: (
-              <Suspense >
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyHomePage />
               </Suspense >
             ),
@@ -53,7 +53,7 @@ export const routes: AppRoute[] = [
             path: routeMap.about.path,
             id: 'about-page',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyAboutPage />
               </Suspense>
             ),
@@ -66,7 +66,7 @@ export const routes: AppRoute[] = [
             path: routeMap.courses.path,
             id: 'courses-page',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyCoursesPage />
               </Suspense>
             ),
@@ -79,7 +79,7 @@ export const routes: AppRoute[] = [
             path: routeMap.events.path,
             id: 'events-page',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyEventsPage />
               </Suspense>
             ),
@@ -92,7 +92,7 @@ export const routes: AppRoute[] = [
             path: routeMap.blog.path,
             id: 'blog-page',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyBlogPage />
               </Suspense>
             ),
@@ -105,7 +105,7 @@ export const routes: AppRoute[] = [
             path: routeMap.contacts.path,
             id: 'contacts-page',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyContactsPage />
               </Suspense>
             ),
@@ -118,7 +118,7 @@ export const routes: AppRoute[] = [
             path: routeMap.singlePost.path,
             id: 'single-post',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazySinglePostPage />
               </Suspense>
             )
@@ -127,7 +127,7 @@ export const routes: AppRoute[] = [
             path: routeMap.eventDetails.path,
             id: 'events-details',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyEventDetailsPage />
               </Suspense>
             )
@@ -136,7 +136,7 @@ export const routes: AppRoute[] = [
             path: routeMap.courseDetails.path,
             id: 'course-details',
             element: (
-              <Suspense>
+              <Suspense fallback={<ContentLoader />}>
                 <LazyCourseDetailsPage />
               </Suspense>
             )

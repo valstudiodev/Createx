@@ -14,6 +14,8 @@
   &__body {
     position: relative;
     width: 100%;
+    border-radius: toRem(4);
+    overflow: hidden;
   }
 
   &__input {
@@ -32,10 +34,6 @@
         opacity: 0;
       }
     }
-
-    @include hover {
-      border-color: var(--color-gray-700);
-    }
   }
 
   &__form {
@@ -44,6 +42,11 @@
     border: toRem(1) solid var(--color-border);
     border-radius: toRem(4);
     display: flex;
+    transition: border-color 0.3s;
+
+    @include hover {
+      border-color: var(--color-gray-700);
+    }
   }
 
   &__icon {
@@ -51,6 +54,14 @@
     position: absolute;
     top: 50%;
     right: 0;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  &__btn-clear {
+    position: absolute;
+    top: 50%;
+    right: toRem(40);
     translate: 0 -50%;
   }
 }

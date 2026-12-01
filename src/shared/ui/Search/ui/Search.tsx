@@ -86,17 +86,17 @@ export default function Search({
             aria-hidden="true"
           >
           </span>
-        </div>
 
-        {searchTerm && !disabled && (
-          <button
-            type="button"
-            className={`${search}__btn-clear`}
-            aria-label="Clear search"
-            onClick={handleClear}>
-            &times;
-          </button>
-        )}
+          {searchTerm && !disabled && (
+            <button
+              type="button"
+              className={`${search}__btn-clear`}
+              aria-label="Clear search"
+              onClick={handleClear}>
+              &times;
+            </button>
+          )}
+        </div>
       </form>
     </div>
   )

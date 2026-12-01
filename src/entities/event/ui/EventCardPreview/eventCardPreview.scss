@@ -14,6 +14,11 @@
   border-radius: toRem(4);
   overflow: hidden;
 
+  &:focus-within {
+    outline-offset: toRem(2);
+    outline: toRem(2) solid var(--color-primary);
+  }
+
   @include hover {
     box-shadow: var(--color-box-shadow-hover);
   }
@@ -77,6 +82,12 @@
   &__actions {
     button[type='button'] {
       width: 100%;
+
+      &:focus-within {
+        outline-offset: toRem(2);
+        outline: toRem(2) solid var(--color-gray-900);
+        border-radius: toRem(4);
+      }
     }
 
     a {

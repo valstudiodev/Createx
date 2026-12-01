@@ -23,8 +23,10 @@
       color: var(--color-primary);
     }
 
-    @include hover {
-      color: var(--color-gray-700);
+    &:focus-within {
+      outline-offset: toRem(3);
+      outline: toRem(2) solid var(--color-gray-900);
+      border-radius: toRem(4);
     }
   }
 }

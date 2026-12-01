@@ -6,8 +6,7 @@
 .post-card {
   display: flex;
   height: 100%;
-
-
+  width: 100%;
 
   @include hover {
     .post-card-link__icon {
@@ -31,7 +30,6 @@
       border-radius: toRem(4);
     }
   }
-
 
   &__image {
     position: relative;

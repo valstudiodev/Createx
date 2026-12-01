@@ -18,6 +18,11 @@
   overflow: hidden;
   transition: box-shadow 0.3s;
 
+  &:focus-within {
+    outline-offset: toRem(2);
+    outline: toRem(2) solid var(--color-primary);
+  }
+
   @include hover {
     box-shadow:
       0 80px 80px -20px rgba(255, 63, 58, 0.16),
@@ -92,6 +97,14 @@
   &__actions {
     @media (max-width: toEm(768)) {
       width: 100%;
+    }
+
+    button[type='button'] {
+      &:focus-within {
+        outline-offset: toRem(2);
+        outline: toRem(2) solid var(--color-gray-900);
+        border-radius: toRem(4);
+      }
     }
   }
 

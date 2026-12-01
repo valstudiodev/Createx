@@ -11,13 +11,16 @@
   border-radius: toRem(4);
   overflow: hidden;
   cursor: pointer;
-  // height: 100%;
   min-height: 100%;
   transition: translate 0.3s, box-shadow 0.3s;
   will-change: translate, box-shadow;
 
+  &:focus-within {
+    outline: toRem(2) solid var(--color-primary);
+    outline-offset: toRem(2);
+  }
+
   &__image {
-    overflow: hidden;
     aspect-ratio: 390 / 240;
 
     img {
