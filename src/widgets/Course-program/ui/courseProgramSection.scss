@@ -1,0 +1,17 @@
+@use '@/shared/styles/settings/settings' as *;
+@use '@/shared/styles/abstracts/input-mixins' as *;
+@use '@/shared/styles/theme/lightTheme' as *;
+
+.course-program-section {
+  @include adaptiveValue('padding-block', 90, 30);
+
+  &__container {}
+
+  &__heading {
+    @include adaptiveValue('margin-bottom', 60, 30);
+
+    h2 {
+      @include adaptiveValue('font-size', 46, 32);
+    }
+  }
+}

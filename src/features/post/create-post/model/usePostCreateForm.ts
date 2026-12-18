@@ -20,6 +20,7 @@ const initialState: PostFormValues = {
   list: [],
   tags: [],
   share: [],
+  teacherId: ''
 }
 
 function usePostCreateForm() {
@@ -53,9 +54,6 @@ function usePostCreateForm() {
 
     const validationErrors = validatePostForm(formValues)
 
-    console.log('Validation errors:', validationErrors);
-    console.log('Form values:', formValues);
-
     setErrors(validationErrors)
 
     if (Object.keys(validationErrors).length > 0) {
@@ -74,9 +72,6 @@ function usePostCreateForm() {
 
     setPostCreateStatus('loading')
 
-    console.log('Validation errors:', validationErrors);
-    console.log('Form values:', formValues);
-
     try {
       const payload: CreatePostPayload = {
         imageId: formValues.imageId,
@@ -93,10 +88,9 @@ function usePostCreateForm() {
         quote: formValues.quote,
         list: formValues.list,
         tags: formValues.tags,
-        share: formValues.share
+        share: formValues.share,
+        teacherId: formValues.teacherId
       }
-      console.log('5. Payload:', payload);
-      console.log('6. Calling createPost');
 
       console.log('Payload:', payload);
       const postId = await createPost(payload)

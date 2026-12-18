@@ -15,10 +15,7 @@
   transition: translate 0.3s, box-shadow 0.3s;
   will-change: translate, box-shadow;
 
-  &:focus-within {
-    outline: toRem(2) solid var(--color-primary);
-    outline-offset: toRem(2);
-  }
+  &:focus-within {}
 
   &__image {
     aspect-ratio: 390 / 240;

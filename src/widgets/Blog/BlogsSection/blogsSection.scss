@@ -6,6 +6,7 @@
 .blogs-section {
   @include adaptiveValue('padding-top', 200, 150);
   @include adaptiveValue('padding-bottom', 180, 50);
+  min-height: toRem(500);
 
   &__loading {
     display: flex;

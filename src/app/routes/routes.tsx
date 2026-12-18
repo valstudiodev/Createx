@@ -53,7 +53,7 @@ export const routes: AppRoute[] = [
             path: routeMap.about.path,
             id: 'about-page',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyAboutPage />
               </Suspense>
             ),
@@ -66,7 +66,7 @@ export const routes: AppRoute[] = [
             path: routeMap.courses.path,
             id: 'courses-page',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyCoursesPage />
               </Suspense>
             ),
@@ -79,7 +79,7 @@ export const routes: AppRoute[] = [
             path: routeMap.events.path,
             id: 'events-page',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyEventsPage />
               </Suspense>
             ),
@@ -92,7 +92,7 @@ export const routes: AppRoute[] = [
             path: routeMap.blog.path,
             id: 'blog-page',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyBlogPage />
               </Suspense>
             ),
@@ -105,7 +105,7 @@ export const routes: AppRoute[] = [
             path: routeMap.contacts.path,
             id: 'contacts-page',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyContactsPage />
               </Suspense>
             ),
@@ -118,7 +118,7 @@ export const routes: AppRoute[] = [
             path: routeMap.singlePost.path,
             id: 'single-post',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazySinglePostPage />
               </Suspense>
             )
@@ -127,7 +127,7 @@ export const routes: AppRoute[] = [
             path: routeMap.eventDetails.path,
             id: 'events-details',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyEventDetailsPage />
               </Suspense>
             )
@@ -136,7 +136,7 @@ export const routes: AppRoute[] = [
             path: routeMap.courseDetails.path,
             id: 'course-details',
             element: (
-              <Suspense fallback={<ContentLoader />}>
+              <Suspense fallback={<ContentLoader overlay />}>
                 <LazyCourseDetailsPage />
               </Suspense>
             )

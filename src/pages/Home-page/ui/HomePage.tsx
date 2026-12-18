@@ -10,15 +10,10 @@ import { AdvantagesSection } from '@/widgets/AdvantagesSection';
 import LectureSection from '@/widgets/LecturesSection/LectureSection';
 import SertificateSection from '@/widgets/SertificateSection/ui/SertificateSection';
 import { Reviews } from '@/widgets/Reviews';
-import { useAppSelector } from '@/app/store/hooks';
-import { selectIsInitialized } from '@/app/model/appInitialization/selectors';
+import TestAnime from '@/widgets/TestAnime/TestAnime';
 
 function HomePage(): React.JSX.Element {
   const homePage = 'home-page'
-
-  const isInitialized = useAppSelector(selectIsInitialized);
-
-  console.log('Home initialized:', isInitialized);
 
   return (
     <div className={homePage}>
@@ -32,6 +27,8 @@ function HomePage(): React.JSX.Element {
       <Reviews />
       <LatestPosts />
       <SubscribeSection />
+
+      <TestAnime />
     </div>
   );
 }

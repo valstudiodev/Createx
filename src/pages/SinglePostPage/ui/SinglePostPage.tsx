@@ -10,7 +10,6 @@ import { fetchPosts } from '@/entities/post/model/postThunk';
 import { ErrorMessage } from '@/shared/ui/Messages';
 import { SubscribeSection } from '@/widgets';
 
-
 function SinglePostPage(): React.JSX.Element {
   const singlePostPage = 'single-post-page';
 

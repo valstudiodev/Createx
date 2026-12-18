@@ -15,7 +15,8 @@ export interface CreatePostPayload {
   quote: string;
   list: string[];
   tags: string[];
-  share: SocialPlatform[]
+  share: SocialPlatform[];
+  teacherId: string;
 }
 
 export interface PostFormValues {
@@ -33,6 +34,7 @@ export interface PostFormValues {
   list: string[];
   tags: string[];
   share: SocialPlatform[];
+  teacherId: string;
   // isRecommend: boolean;
 }
 
@@ -51,4 +53,5 @@ export interface PostFormErrors {
   list?: string;
   tags?: string;
   share?: string;
+  teacherId?: string;
 }

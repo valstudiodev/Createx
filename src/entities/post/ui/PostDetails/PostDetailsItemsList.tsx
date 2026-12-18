@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { PostDetailsInterface } from '../../model/post-types';
 import './postDetails.scss';
 
@@ -13,11 +14,12 @@ function PostDetailsItemsList({
 }: PostDetailsItemsListProps): React.JSX.Element {
   const postDetailsItemsList = 'post-details-items-list'
 
+  const { t } = useTranslation()
+
   return (
     <div className={`${postDetailsItemsList} ${className}`}>
       <p className={`${postDetailsItemsList}__text`}>
-        Mauris amet arcu nisl vel dictum tellus. Sed rhoncus, ut sed id ut erat mattis.
-        Vitae mus blandit in neque amet non fringilla blandit:
+        {t('postDetails.listDescription')}
       </p>
       <ul className={`${postDetailsItemsList}__list`}>
         {post.list.map((item, index) => (

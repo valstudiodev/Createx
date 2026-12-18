@@ -1,0 +1,42 @@
+.test-anime {
+  margin: 0 auto;
+  width: 500px;
+  height: 500px;
+  background-color: red;
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 1s ease, translate 1s ease-in-out, scale 0.9s;
+  // translate: 0 30px;
+
+  &.visible {
+    opacity: 1;
+    scale: 1;
+    // translate: 0 0;
+  }
+}
+
+.items {
+  justify-content: center;
+  display: flex;
+  gap: 30px;
+  text-align: center;
+  font-size: 22px;
+  color: white;
+
+  &__item {
+    width: 200px;
+    height: 200px;
+    background-color: blue;
+    opacity: 0;
+    translate: 0 30px;
+    transition:
+      opacity 0.5s ease,
+      translate 0.5s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

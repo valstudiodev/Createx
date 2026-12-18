@@ -160,7 +160,9 @@
     "doYouWantMore": "Do you want more?",
     "ourCoreValues": "Our core values",
     "earlyBirdDiscount": "20% discount for early birds!",
-    "onlineLearningProcess": "Online learning process"
+    "onlineLearningProcess": "Online learning process",
+    "teachTitle": "What Do We Teach?",
+    "comingSoon": "New studying program coming soon..."
   },
   "labels": {
     "leaveRequestDiscount": "Leave a request now and get 20% off!",
@@ -192,7 +194,8 @@
     "weAlwaysStandFor": "We always stand for",
     "mainSteps": "Main steps",
     "studyingProcess": "Studying process",
-    "step": "Step"
+    "step": "Step",
+    "ourDirections": "Our Main Directions"
   },
   "statistics": {
     "studentsGraduated": "Students graduated",
@@ -259,6 +262,28 @@
     "corrections": {
       "title": "Corrections if needed",
       "description": "Improve your work by applying feedback and correcting any mistakes."
+    }
+  },
+  "postDetails": {
+    "listDescription": "Here are some important points to keep in mind. These key ideas will help you better understand the topic and apply the information in practice. Focus on what matters most and use these insights to make informed decisions:"
+  },
+  "whatWeTeach": {
+    "programs": {
+      "marketing": {
+        "description": "Master modern marketing strategies, build strong brands, and learn how to reach the right audience."
+      },
+      "management": {
+        "description": "Develop leadership skills, improve decision-making, and learn to manage teams and business processes effectively."
+      },
+      "hr": {
+        "description": "Explore talent management, recruitment strategies, and the skills needed to build successful teams."
+      },
+      "design": {
+        "description": "Turn creative ideas into meaningful experiences through modern design principles and practical skills."
+      },
+      "development": {
+        "description": "Learn to build modern digital solutions, write clean code, and turn your ideas into functional applications."
+      }
     }
   }
 }

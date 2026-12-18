@@ -4,7 +4,6 @@ import { ButtonBasic } from '@/shared/ui/Button';
 import { Event, EventCardVariant } from '../../model/event-types';
 import EventCardHorizontal from '../EventCardHorizontal/EventCardHorizontal';
 import { useTranslation } from 'react-i18next';
-import { routeMap } from '@/app/routes/routeMap';
 import { EventViewMode } from '@/features/event/event-filter/model/event-filter.types';
 
 interface EventGridProps {

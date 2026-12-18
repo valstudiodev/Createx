@@ -7,17 +7,9 @@ html[data-input="mouse"] {
     // outline: none;
   }
 
-  button[type='button']:focus-within {
-    outline: toRem(2) solid var(--color-primary);
-    outline-offset: toRem(4);
-    border-radius: toRem(4);
-  }
+  button[type='button']:focus-within {}
 
-  a:focus-visible {
-    outline: toRem(2) solid var(--color-gray-900);
-    outline-offset: toRem(4);
-    border-radius: toRem(4);
-  }
+  a:focus-visible {}
 
   &:focus-visible {
     .lang-currency__group {

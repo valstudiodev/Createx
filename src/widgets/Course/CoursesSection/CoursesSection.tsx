@@ -10,6 +10,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchCourses } from '@/entities/course/model/courseThunk';
 import { CourseFilterCategory } from '@/features/course/course-filter/model/course-filter.types';
 import { getCourseCategoryCounts } from '@/features/course/course-filter/lib/getCourseCategoryCounts';
+import { useSearchParams } from 'react-router';
+import { isCourseCategory } from '@/entities/course-program/model/course-program.types';
 
 interface CoursesSectionProps {
   className?: string;
@@ -18,62 +20,78 @@ interface CoursesSectionProps {
 function CoursesSection({
   className = ''
 }: CoursesSectionProps): React.JSX.Element {
-  const coursesSection = 'courses-section'
+  const coursesSection = 'courses-section';
 
-  const { t } = useTranslation()
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-  const dispatch = useAppDispatch()
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const courses = useAppSelector(selectCourses)
-  const coursesLoading = useAppSelector(selectCoursesLoading)
-  const error = useAppSelector(selectCoursesError)
+  const courses = useAppSelector(selectCourses);
+  const coursesLoading = useAppSelector(selectCoursesLoading);
+  const error = useAppSelector(selectCoursesError);
 
-  const [filters, setFilters] = useState<{
-    category: CourseFilterCategory;
-    search: string;
-  }>({
-    category: 'all',
-    search: '',
-  });
+  const categoryParam = searchParams.get('category');
+
+  const activeCategory: CourseFilterCategory =
+    isCourseCategory(categoryParam)
+      ? categoryParam
+      : 'all';
+
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    dispatch(fetchCourses())
+    dispatch(fetchCourses());
   }, [dispatch]);
 
   const categoryCounts = useMemo(
     () => getCourseCategoryCounts(courses),
     [courses]
-  )
+  );
 
   const filteredCourses = useMemo(() => {
+    const searchTerm = searchQuery.trim().toLowerCase();
+
     return courses.filter((course) => {
       const matchesCategory =
-        filters.category === 'all' ||
-        course.category === filters.category
-
-      const searchTerm = filters.search.trim().toLowerCase()
+        activeCategory === 'all' ||
+        course.category === activeCategory;
 
       const matchesSearch =
         !searchTerm ||
         course.title.toLowerCase().includes(searchTerm) ||
-        course.teacherId.toLowerCase().includes(searchTerm)
+        course.teacherId.toLowerCase().includes(searchTerm);
 
-      return matchesCategory && matchesSearch
-    })
-  }, [courses, filters])
+      return matchesCategory && matchesSearch;
+    });
+  }, [courses, activeCategory, searchQuery]);
+
 
   const handleFilterChange = useCallback(
-    (category: CourseFilterCategory, search: string) => {
-      setFilters({ category, search })
-    }, []
-  )
+    (
+      category: CourseFilterCategory,
+      search: string
+    ): void => {
+      const nextParams = new URLSearchParams(searchParams);
+
+      if (category === 'all') {
+        nextParams.delete('category');
+      } else {
+        nextParams.set('category', category);
+      }
+
+      setSearchQuery(search);
+      setSearchParams(nextParams);
+    },
+    [searchParams, setSearchParams]
+  );
 
   return (
     <Section className={`${coursesSection} ${className}`}>
       <Container className={`${coursesSection}__container`}>
         <Title
           label={t('labels.enjoyYourStudying')}
-          variant='centered'
+          variant="centered"
           className={`${coursesSection}__title`}
         >
           {t('titles.ourOnlineCourses')}
@@ -81,6 +99,8 @@ function CoursesSection({
 
         <CoursesFilterToolbar
           categoryCount={categoryCounts}
+          activeCategory={activeCategory}
+          searchQuery={searchQuery}
           onFilterChange={handleFilterChange}
         />
 

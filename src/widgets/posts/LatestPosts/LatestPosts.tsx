@@ -2,9 +2,7 @@ import { Container, Section } from '@/shared/primitives';
 import './latestPosts.scss';
 import PostList from '@/widgets/PostListCategory/ui/PostsList';
 import { selectLatestPosts, selectLatestPostsError, selectLatestPostsLoading } from '@/entities/post/model/postSelector';
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { useEffect } from 'react';
-import { fetchLatestPosts } from '@/entities/post/model/postThunk';
+import { useAppSelector } from '@/app/store/hooks';
 import Headline from '@/shared/ui/Headline/Headline';
 import { ButtonBasic } from '@/shared/ui/Button';
 import { routeMap } from '@/app/routes/routeMap';
@@ -23,15 +21,9 @@ function LatestPosts({
 
   const { t } = useTranslation()
 
-  // const dispatch = useAppDispatch()
-
   const latestPosts = useAppSelector(selectLatestPosts)
   const isLoading = useAppSelector(selectLatestPostsLoading)
   const error = useAppSelector(selectLatestPostsError)
-
-  // useEffect(() => {
-  //   dispatch(fetchLatestPosts())
-  // }, [dispatch]);
 
   if (isLoading) {
     return (

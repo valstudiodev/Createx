@@ -37,6 +37,10 @@ export function validatePostForm(values: PostFormValues) {
     errors.paragraphs = 'Paragraphs is required'
   }
 
+  if (values.teacherId === '') {
+    errors.teacherId = 'Author is required'
+  }
+
   return errors
 
 }

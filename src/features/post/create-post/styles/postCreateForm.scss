@@ -20,6 +20,14 @@
     flex-direction: column;
     min-width: 0;
 
+    &--description {
+      grid-column: -1 /1;
+    }
+
+    &--quote {
+      grid-column: -1 /1;
+    }
+
     &:has(input[name='title']),
     &:has(input[name='text']),
     &:has(input[name='action']) {

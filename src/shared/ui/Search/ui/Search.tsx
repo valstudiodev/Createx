@@ -49,6 +49,7 @@ export default function Search({
 
   function handleClear(): void {
     setSearchTerm('')
+    onChange('')
     onClear?.()
   }
 

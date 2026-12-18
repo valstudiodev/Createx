@@ -3,11 +3,9 @@ import './featuredCourses.scss';
 import Headline from '@/shared/ui/Headline/Headline';
 import { ButtonBasic } from '@/shared/ui/Button';
 import { routeMap } from '@/app/routes/routeMap';
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { selectCourses, selectCoursesError, selectCoursesLoading, selectFeaturedCourses } from '@/entities/course/model/courseSelector';
+import { useAppSelector } from '@/app/store/hooks';
+import { selectCoursesError, selectCoursesLoading, selectFeaturedCourses } from '@/entities/course/model/courseSelector';
 import { CourseCardPreview } from '@/entities';
-import { useEffect } from 'react';
-import { fetchCourses } from '@/entities/course/model/courseThunk';
 import { WarningMessage } from '@/shared/ui/Messages';
 import { useTranslation } from 'react-i18next';
 import { SpinnerDefault } from '@/shared/ui';
@@ -23,18 +21,9 @@ function FeaturedCourses({
 
   const { t } = useTranslation()
 
-  // const dispatch = useAppDispatch()
-
-  // const courses = useAppSelector(selectCourses)
   const featuredCourses = useAppSelector(selectFeaturedCourses)
   const isLoading = useAppSelector(selectCoursesLoading)
   const error = useAppSelector(selectCoursesError)
-
-  // useEffect(() => {
-  //   if (courses.length === 0) {
-  //     dispatch(fetchCourses())
-  //   }
-  // }, [dispatch, courses.length]);
 
   if (isLoading) {
     return (

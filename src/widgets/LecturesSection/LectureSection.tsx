@@ -6,10 +6,8 @@ import EventGrid from '@/entities/event/ui/EventGrid/EventGrid';
 import ExploreWrap from '../ExploreWrap/ExploreWrap';
 import { ButtonBasic } from '@/shared/ui/Button';
 import { routeMap } from '@/app/routes/routeMap';
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { useAppSelector } from '@/app/store/hooks';
 import { selectLatestEvents, selectLatestEventsError, selectLatestEventsLoading } from '@/entities/event/model/eventSelector';
-import { useEffect } from 'react';
-import { fetchLatestEvents } from '@/entities/event/model/eventThunk';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
 import { SpinnerDefault } from '@/shared/ui';
 
@@ -18,15 +16,10 @@ function LectureSection(): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  // const dispatch = useAppDispatch()
 
   const latestEvents = useAppSelector(selectLatestEvents)
   const isLoading = useAppSelector(selectLatestEventsLoading)
   const error = useAppSelector(selectLatestEventsError)
-
-  // useEffect(() => {
-  //   dispatch(fetchLatestEvents())
-  // }, [dispatch]);
 
   if (isLoading) {
     return (

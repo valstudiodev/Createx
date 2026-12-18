@@ -3,6 +3,7 @@ import usePostCreateForm from "../model/usePostCreateForm";
 import "../styles/postCreateForm.scss";
 import { ErrorMessage, SuccessMessage } from "@/shared/ui/Messages";
 import { socialPlatforms } from "@/shared/constants/socialLinks/socialLinks.types";
+import { teachers } from "@/entities/teacher/data/teacher.data";
 
 function PostCreateForm(): React.JSX.Element {
   const createPostForm = 'create-post-form'
@@ -50,6 +51,29 @@ function PostCreateForm(): React.JSX.Element {
       className={createPostForm}
       onSubmit={handleSubmit}
     >
+      <label className={`${createPostForm}__field`}>
+        <select
+          name="teacherId"
+          value={formValues.teacherId}
+          onChange={handleChange}
+          className={`${createPostForm}__select`}
+        >
+          <option value="">Select an author</option>
+
+          {teachers.map((teacher) => (
+            <option key={teacher.id} value={teacher.id}>
+              {teacher.name}
+            </option>
+          ))}
+        </select>
+
+        {errors.teacherId && (
+          <span className={`${createPostForm}__error`}>
+            {errors.teacherId}
+          </span>
+        )}
+      </label>
+
       <label className={`${createPostForm}__field`}>
         <input
           type="url"
@@ -156,6 +180,22 @@ function PostCreateForm(): React.JSX.Element {
         )}
       </label>
 
+      <label className={`${createPostForm}__field ${createPostForm}__field--description`}>
+        <textarea
+          className={`${createPostForm}__textarea`}
+          name="text"
+          value={formValues.text}
+          onChange={handleChange}
+          placeholder="Add a short post description..."
+        />
+
+        {errors.text && (
+          <span className={`${createPostForm}__error`}>
+            {errors.text}
+          </span>
+        )}
+      </label>
+
       <div className={`${createPostForm}__wrap`}>
         {formValues.paragraphs.map((paragraph, index) => (
           <div
@@ -191,10 +231,9 @@ function PostCreateForm(): React.JSX.Element {
         </button>
       </div>
 
-      <label className={`${createPostForm}__field`}>
-        <input
-          type="text"
-          className={`${createPostForm}__input`}
+      <label className={`${createPostForm}__field ${createPostForm}__field--quote`}>
+        <textarea
+          className={`${createPostForm}__textarea`}
           name="quote"
           value={formValues.quote}
           onChange={handleChange}
@@ -202,22 +241,6 @@ function PostCreateForm(): React.JSX.Element {
         />
         {errors.quote && (
           <span className={`${createPostForm}__error`}>{errors.quote}</span>
-        )}
-      </label>
-
-      <label className={`${createPostForm}__field`}>
-        <textarea
-          className={`${createPostForm}__textarea`}
-          name="text"
-          value={formValues.text}
-          onChange={handleChange}
-          placeholder="Add a short post description..."
-        />
-
-        {errors.text && (
-          <span className={`${createPostForm}__error`}>
-            {errors.text}
-          </span>
         )}
       </label>
 

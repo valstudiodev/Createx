@@ -3,8 +3,6 @@ import './postsToolbar.scss';
 import PostTypeFilter from '@/features/post/filter-posts/ui/PostTypeFilter/PostTypeFilter';
 import { Search } from '@/shared/ui';
 import { PostFilters } from '@/features/post/filter-posts/model/filterPosts.types';
-import { useCallback } from 'react';
-
 interface PostsToolbarProps {
   filters: PostFilters;
   onFiltersChange: (filters: PostFilters) => void;
@@ -28,13 +26,6 @@ function PostsToolbar({
     })
   }
 
-  const handleSearchChange = useCallback(
-    (value: string): void => {
-      handleChange('search', value)
-    },
-    [handleChange]
-  )
-
   return (
     <div className={`${postsToolbar} ${className}`}>
       <PostTypeFilter
@@ -49,7 +40,7 @@ function PostsToolbar({
       />
       <Search
         value={filters.search}
-        onChange={handleSearchChange}
+        onChange={(value) => handleChange('search', value)}
         className={`${postsToolbar}__search`}
       />
     </div>

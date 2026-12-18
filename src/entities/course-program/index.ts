@@ -1,0 +1,1 @@
+export { default as CourseProgramCard } from '@/entities/course-program/ui/CourseProgramCard'

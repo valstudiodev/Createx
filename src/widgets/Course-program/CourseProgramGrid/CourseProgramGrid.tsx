@@ -1,0 +1,33 @@
+import { coursePrograms } from '@/entities/course-program/data/course-program.data';
+import './courseProgramGrid.scss';
+import { CourseProgramCard } from '@/entities/course-program';
+import CourseProgramPlaceholder from '../CourseProgramPlaceholder/CourseProgramPlaceholder';
+
+interface CourseProgramGridProps {
+  className?: string;
+}
+
+function CourseProgramGrid({
+  className = ''
+}: CourseProgramGridProps) {
+
+  const courseProgramGrid = 'course-program-grid'
+
+  return (
+    <ul className={`${courseProgramGrid} ${className}`}>
+      {coursePrograms.map((course) => (
+        <li
+          key={course.id}
+          className={`${courseProgramGrid}__item`}
+        >
+          <CourseProgramCard courseProgram={course} />
+
+        </li>
+      ))}
+
+      <CourseProgramPlaceholder />
+    </ul>
+  );
+}
+
+export default CourseProgramGrid;
