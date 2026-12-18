@@ -4,7 +4,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectPostError, selectPostLoading, selectPosts, selectSinglePost } from '@/entities/post/model/postSelector';
 import { useEffect } from 'react';
-import { fetchPostById, fetchPosts } from '@/entities/post/model/postThunk';
+import { fetchPostById } from '@/entities/post/model/postThunk';
 import { SpinnerDefault } from '@/shared/ui';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
 import PostDetails from '@/entities/post/ui/PostDetails/PostDetails';

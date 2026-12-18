@@ -16,27 +16,31 @@ function ShareItems({
 
   return (
     <div className={`${shareItems} ${className}`}>
-      <span className={`${shareItems}__label`}>
-        Share:
-      </span>
-      <ul className={`${shareItems}__list`}>
-        {post.share.map((platform) => {
-          const social = socialMediaConfig[platform]
+      {post.share.length > 0 && (
+        <>
+          <span className={`${shareItems}__label`}>
+            Share:
+          </span>
+          <ul className={`${shareItems}__list`}>
+            {post.share.map((platform) => {
+              const social = socialMediaConfig[platform]
 
-          return (
-            <li
-              key={social.platform}
-              className={`${shareItems}__item`}
-            >
-              <SocialIconLink
-                href={social.url}
-                label={social.label}
-                iconClass={social.iconClass}
-              />
-            </li>
-          )
-        })}
-      </ul>
+              return (
+                <li
+                  key={social.platform}
+                  className={`${shareItems}__item`}
+                >
+                  <SocialIconLink
+                    href={social.url}
+                    label={social.label}
+                    iconClass={social.iconClass}
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

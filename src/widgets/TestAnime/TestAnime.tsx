@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import './testAnime.scss';
 import useScrollAnimation from '../../shared/hooks/useScrollAnimation/useScrollAnimation';
 
 function TestAnime(): React.JSX.Element {
-  const testAnime = 'test-anime'
+  // const testAnime = 'test-anime'
 
   const items = 'items'
 
