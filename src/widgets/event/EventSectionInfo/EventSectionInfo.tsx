@@ -32,7 +32,7 @@ function EventSectionInfo({
                 <span
                   aria-hidden='true'
                   className={`${eventSectionInfo}__icon ${eventSectionInfo}__icon--icon-circle-check-big`}></span>
-                <p>{item}</p>
+                <p className={`${eventSectionInfo}__text`}>{item}</p>
               </li>
             ))}
           </ul>

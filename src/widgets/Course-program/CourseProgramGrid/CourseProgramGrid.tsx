@@ -25,7 +25,9 @@ function CourseProgramGrid({
         </li>
       ))}
 
-      <CourseProgramPlaceholder />
+      <CourseProgramPlaceholder
+        className={`${courseProgramGrid}__placeholder`}
+      />
     </ul>
   );
 }

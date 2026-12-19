@@ -31,7 +31,7 @@ function SinglePostPage(): React.JSX.Element {
   )
 
   return (
-    <Section className={singlePostPage}>
+    <div className={singlePostPage}>
       <SinglePostSection />
 
       <SubscribeSection variant='newsletter' />
@@ -42,7 +42,7 @@ function SinglePostPage(): React.JSX.Element {
       {postsError && (
         <ErrorMessage message={postsError} />
       )}
-    </Section>
+    </div>
   );
 }
 

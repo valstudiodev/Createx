@@ -8,4 +8,8 @@
   @include adaptiveValue('gap', 30, 15);
 
   &__item {}
+
+  &__placeholder {
+    aspect-ratio: 1;
+  }
 }

@@ -3,8 +3,6 @@
 @use '@/shared/styles/theme/lightTheme' as *;
 @use '@/shared/styles/mixins/grid' as *;
 
-
-
 .event-section-info {
 
   @include adaptiveValue('gap', 30, 15);
@@ -19,6 +17,11 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    @include adaptiveValue('gap', 30, 15);
+
+    @media (max-width: toEm(768)) {
+      flex-direction: column;
+    }
   }
 
   &__content {
@@ -63,10 +66,6 @@
   &__item {
     display: flex;
     align-items: flex-start;
-    @include adaptiveValue('font-size', 20, 18);
-    font-weight: 700;
-    color: var(--color-gray-800);
-    text-transform: capitalize;
     @include adaptiveValue('gap', 16, 8);
   }
 
@@ -74,10 +73,12 @@
     line-height: 0;
     margin-top: toRem(4);
     font-size: toRem(20);
+  }
 
-    // &::before {
-    //   content: "\e917";
-    //   font-family: "iconfont";
-    // }
+  &__text {
+    color: var(--color-gray-800);
+    @include adaptiveValue('font-size', 20, 18);
+    font-weight: 700;
+    text-transform: capitalize;
   }
 }

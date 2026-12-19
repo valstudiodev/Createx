@@ -15,7 +15,7 @@
 
   &__image {
     aspect-ratio: 495 / 580;
-    flex: 0 1 toRem(495);
+    flex: 0 1 50%;
 
     img {
       width: 100%;
@@ -29,10 +29,10 @@
   }
 
   &__body {
-    flex: 0 1 toRem(600);
+    flex: 0 1 50%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    // align-items: flex-start;
   }
 
   &__position {
