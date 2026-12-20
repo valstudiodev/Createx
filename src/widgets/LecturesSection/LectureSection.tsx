@@ -10,12 +10,21 @@ import { useAppSelector } from '@/app/store/hooks';
 import { selectLatestEvents, selectLatestEventsError, selectLatestEventsLoading } from '@/entities/event/model/eventSelector';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
 import { SpinnerDefault } from '@/shared/ui';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 function LectureSection(): React.JSX.Element {
   const leactureSection = 'lecture-section'
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.3,
+    rootMargin: '0px 0px 0px 0px'
+  })
 
   const latestEvents = useAppSelector(selectLatestEvents)
   const isLoading = useAppSelector(selectLatestEventsLoading)
@@ -41,38 +50,37 @@ function LectureSection(): React.JSX.Element {
     )
   }
 
-  console.log({
-    isLoading,
-    error,
-  });
-
   return (
     <Section className={leactureSection}>
-      <div className={`${leactureSection}__wrapper`}>
+      <div
+        ref={elementRef}
+        className={`${leactureSection}__wrapper`}>
         <Container className={`${leactureSection}__container`}>
-          <Title
-            variant='centered'
-            label={t('labels.ourEvents')}
-            className={`${leactureSection}__title`}
-          >
-            {t('titles.lecturesWorkshops')}
-          </Title>
-          <EventGrid
-            events={latestEvents}
-            variant='featured'
-            viewMode='list'
-          />
-          <ExploreWrap
-            title={t('labels.doYouWantMore')}
-            actions={
-              <ButtonBasic
-                type='link'
-                to={routeMap.events.path}
-              >
-                {t('buttons.exploreAllEvents')}
-              </ButtonBasic>
-            }
-          />
+          <div className={`${leactureSection}__inner ${isVisible ? 'visible' : ''}`}>
+            <Title
+              variant='centered'
+              label={t('labels.ourEvents')}
+              className={`${leactureSection}__title`}
+            >
+              {t('titles.lecturesWorkshops')}
+            </Title>
+            <EventGrid
+              events={latestEvents}
+              variant='featured'
+              viewMode='list'
+            />
+            <ExploreWrap
+              title={t('labels.doYouWantMore')}
+              actions={
+                <ButtonBasic
+                  type='link'
+                  to={routeMap.events.path}
+                >
+                  {t('buttons.exploreAllEvents')}
+                </ButtonBasic>
+              }
+            />
+          </div>
         </Container>
       </div>
     </Section>

@@ -9,6 +9,8 @@ import { routeMap } from '@/app/routes/routeMap';
 import { useTranslation } from 'react-i18next';
 import { SpinnerDefault } from '@/shared/ui';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface LatestPostsProps {
   className?: string;
@@ -20,6 +22,14 @@ function LatestPosts({
   const clLatestPosts = 'latest-posts'
 
   const { t } = useTranslation()
+
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.2,
+    rootMargin: '0px 0px 0px 0px'
+  })
 
   const latestPosts = useAppSelector(selectLatestPosts)
   const isLoading = useAppSelector(selectLatestPostsLoading)
@@ -45,26 +55,25 @@ function LatestPosts({
     )
   }
 
-  console.log({
-    isLoading,
-    error,
-  });
-
   return (
     <Section className={`${clLatestPosts} ${className}`}>
       <Container className={`${clLatestPosts}__container`}>
-        <Headline
-          className={`${clLatestPosts}__headline`}
-          title={t('titles.latestPosts')} label={t('labels.ourBlog')}>
-          <ButtonBasic
-            type='link'
-            to={routeMap.blog.path}
-            className={`${clLatestPosts}__btn`}
-          >
-            {t('buttons.goToBlock')}
-          </ButtonBasic>
-        </Headline>
-        <PostList posts={latestPosts} />
+        <div
+          ref={elementRef}
+          className={`${clLatestPosts}__inner ${isVisible ? 'visible' : ''}`}>
+          <Headline
+            className={`${clLatestPosts}__headline`}
+            title={t('titles.latestPosts')} label={t('labels.ourBlog')}>
+            <ButtonBasic
+              type='link'
+              to={routeMap.blog.path}
+              className={`${clLatestPosts}__btn`}
+            >
+              {t('buttons.goToBlock')}
+            </ButtonBasic>
+          </Headline>
+          <PostList posts={latestPosts} />
+        </div>
       </Container>
     </Section>
   );

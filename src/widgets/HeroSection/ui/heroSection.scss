@@ -5,6 +5,7 @@
 .hero-section {
   position: relative;
   overflow: hidden;
+  height: auto;
 
   &::before {
     content: "";

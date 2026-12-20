@@ -9,6 +9,7 @@ import { reviewsData } from '@/entities/review/data/review.data';
 import ReviewCard from '@/entities/review/ui/ReviewCard';
 import { useRef, useState } from 'react';
 import { SliderButton } from '@/shared/ui';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface ReviewsProps {
   className?: string;
@@ -20,6 +21,14 @@ function Reviews({
   const reviews = 'reviews'
 
   const { t } = useTranslation()
+
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.2,
+    rootMargin: '0px 0px 0px 0px'
+  })
 
   const swiperRef = useRef<SwiperInstance | null>(null)
 
@@ -35,61 +44,66 @@ function Reviews({
   return (
     <Section className={`${reviews} ${className}`}>
       <Container className={`${reviews}__container`}>
-        <Title
-          label={t('labels.testimonials')}
-          className={`${reviews}__title`}
-          variant='centered'
-        >
-          {t('titles.whatOurStudentsSay')}
-        </Title>
-        <div className={`${reviews}__body`}>
-          <SliderButton
-            disabled={isBeginning}
-            onClick={() => swiperRef?.current?.slidePrev()}
-            direction='prev'
-            className={`${reviews}__btn-prev ${reviews}__btn-prev--icon-arrow`}
-          />
-          <div className={`${reviews}__slider`}>
-            <Swiper
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-              }}
-              pagination={{
-                clickable: true,
-                dynamicBullets: false,
-                type: 'bullets',
-                el: `.${reviews}__pagination`
-              }}
-              modules={[Pagination]}
-              slidesPerView={1}
-              onSlideChange={updateNavigation}
-              spaceBetween={20}
-              onReachBeginning={() => setIsBeginning(true)}
-              onReachEnd={() => setIsEnd(true)}
-              className={`${reviews}__swiper mySwiper`}
-            >
-              {reviewsData.map((review) =>
-                <SwiperSlide
-                  key={review.id}
-                  className={`${reviews}__swiper`}
-                >
-                  <ReviewCard
-                    className={`${reviews}__slide`}
-                    review={review} />
-                </SwiperSlide>
-              )}
-            </Swiper>
-          </div>
-          <SliderButton
-            disabled={isEnd}
-            onClick={() => swiperRef?.current?.slideNext()}
-            direction='next'
-            className={`${reviews}__btn-next ${reviews}__btn-next--icon-arrow`}
-          />
-        </div>
         <div
-          ref={paginationRef}
-          className={`${reviews}__pagination`} />
+          ref={elementRef}
+          className={`${reviews}__inner ${isVisible ? 'visible' : ''}`}>
+          <Title
+            label={t('labels.testimonials')}
+            className={`${reviews}__title`}
+            variant='centered'
+          >
+            {t('titles.whatOurStudentsSay')}
+          </Title>
+          <div className={`${reviews}__body`}>
+            <SliderButton
+              disabled={isBeginning}
+              onClick={() => swiperRef?.current?.slidePrev()}
+              direction='prev'
+              className={`${reviews}__btn-prev ${reviews}__btn-prev--icon-arrow`}
+            />
+            <div className={`${reviews}__slider`}>
+              <Swiper
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                pagination={{
+                  clickable: true,
+                  dynamicBullets: false,
+                  type: 'bullets',
+                  el: `.${reviews}__pagination`
+                }}
+                modules={[Pagination]}
+                slidesPerView={1}
+                onSlideChange={updateNavigation}
+                spaceBetween={20}
+                onReachBeginning={() => setIsBeginning(true)}
+                onReachEnd={() => setIsEnd(true)}
+                className={`${reviews}__swiper mySwiper`}
+              >
+                {reviewsData.map((review) =>
+                  <SwiperSlide
+                    key={review.id}
+                    className={`${reviews}__swiper`}
+                  >
+                    <ReviewCard
+                      className={`${reviews}__slide`}
+                      review={review} />
+                  </SwiperSlide>
+                )}
+              </Swiper>
+            </div>
+            <SliderButton
+              disabled={isEnd}
+              onClick={() => swiperRef?.current?.slideNext()}
+              direction='next'
+              className={`${reviews}__btn-next ${reviews}__btn-next--icon-arrow`}
+            />
+          </div>
+          <div
+            ref={paginationRef}
+            className={`${reviews}__pagination`} >
+          </div>
+        </div>
       </Container>
     </Section>
   );

@@ -57,7 +57,30 @@
     }
   }
 
-  &__headline {
+  &__inner {
+    translate: 0 toRem(50);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+
+  &__slide {
+    translate: 0 toRem(20);
+    opacity: 0;
+    transition: opacity 0.4s ease, translate 0.4s ease;
+    transition-delay: calc(var(--index) * 300ms);
+
+    .visible & {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+
+  & &__headline {
 
     h2 {
       @include adaptiveValue('font-size', 46, 32);

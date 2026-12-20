@@ -21,10 +21,11 @@ function CourseCategories({
   return (
     <div className={`${courseCategories} ${className}`}>
       <ul className={`${courseCategories}__list`}>
-        {courseCategoryData.map((category) => (
+        {courseCategoryData.map((category, index) => (
           <li
             key={category.category}
             className={`${courseCategories}__item`}
+            style={{ '--index': index } as React.CSSProperties}
           >
             <CourseFilterButton
               isActive={activeCategory === category.category}

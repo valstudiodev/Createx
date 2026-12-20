@@ -10,7 +10,6 @@ import { AdvantagesSection } from '@/widgets/AdvantagesSection';
 import LectureSection from '@/widgets/LecturesSection/LectureSection';
 import SertificateSection from '@/widgets/SertificateSection/ui/SertificateSection';
 import { Reviews } from '@/widgets/Reviews';
-import TestAnime from '@/widgets/TestAnime/TestAnime';
 
 function HomePage(): React.JSX.Element {
   const homePage = 'home-page'
@@ -27,8 +26,6 @@ function HomePage(): React.JSX.Element {
       <Reviews />
       <LatestPosts />
       <SubscribeSection />
-
-      <TestAnime />
     </div>
   );
 }

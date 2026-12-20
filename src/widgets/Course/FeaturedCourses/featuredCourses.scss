@@ -8,6 +8,17 @@
 
   &__container {}
 
+  &__inner {
+    translate: 0 toRem(70);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+
   &__headline {
     @include adaptiveValue('margin-bottom', 60, 20);
 
@@ -30,6 +41,15 @@
 
   &__item {
     width: 100%;
+    translate: 0 toRem(20);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      translate: 0 0;
+      opacity: 1;
+    }
   }
 
   &__btn {

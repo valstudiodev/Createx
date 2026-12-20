@@ -1,4 +1,3 @@
-import { Section } from '@/shared/primitives';
 import '../styles/coursesPage.scss';
 // import CourseList from '@/widgets/Course/CourseList/CourseList';
 import { Reviews } from '@/widgets/Reviews';
@@ -11,12 +10,12 @@ function CoursesPage(): React.JSX.Element {
   const coursesPage = 'courses-page'
 
   return (
-    <Section className={`${coursesPage}`}>
+    <div className={`${coursesPage}`}>
       <CoursesSection />
       <Reviews />
       <SertificateSection />
       <SubscribeSection />
-    </Section>
+    </div>
   );
 }
 

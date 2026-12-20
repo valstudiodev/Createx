@@ -40,11 +40,21 @@
     }
   }
 
-  &__container {
+  &__container {}
+
+  &__inner {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     @include adaptiveValue('gap', 30, 15);
+    translate: 0 toRem(30);
+    opacity: 0;
+    transition: opacity 0.5s ease, translate 0.5s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
 
     @media (max-width: toEm(1075)) {
       flex-wrap: wrap;
@@ -64,6 +74,14 @@
   &__image {
     aspect-ratio: 705 / 560;
     flex: 0 1 toRem(705);
+    transform: translateY(toRem(50));
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+
+    &.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
     img {
       width: 100%;
@@ -86,6 +104,15 @@
     display: flex;
     align-items: flex-start;
     gap: toRem(16);
+    translate: 0 toRem(10);
+    opacity: 0;
+    transition: opacity 0.5s ease, translate 0.5s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      translate: 0 0;
+      opacity: 1;
+    }
   }
 
   &__title {
@@ -97,6 +124,14 @@
 
 .about-section-content {
   flex: 0 1 toRem(390);
+  transform: translateX(toRem(50));
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+
+  &.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
 
   &__title {
     @include adaptiveValue('font-size', 46, 32);

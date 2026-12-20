@@ -50,47 +50,6 @@ html[data-input="keyboard"] {
     outline-offset: toRem(4);
     border-radius: toRem(4);
   }
-
-  .is-active {
-    .submenu-dropdowne {
-      display: block;
-    }
-
-    .menu-dropdown__link {
-      &::before {
-        rotate: 0deg;
-      }
-    }
-  }
-
-  .item-product {
-    &:focus-within {
-      .item-product__actions {
-        translate: 0 0;
-      }
-    }
-
-    &:focus-visible {}
-  }
-
-  .button-quick-view,
-  .button-shop-cart,
-  .button-wishlist {
-
-    &:focus,
-    &:focus-visible {
-      &::before {
-        // color: $brandPrimary;
-      }
-    }
-  }
-
-  :focus-visible {
-    .item-categories__title {
-      // color: $brandDark;
-      outline-color: red;
-    }
-  }
 }
 
 // --- 3. TOUCH MODE ---

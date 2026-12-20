@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import AboutContentList from './AboutContentList';
 import { ButtonBasic } from '@/shared/ui/Button';
 import { routeMap } from '@/app/routes/routeMap';
-
 interface AboutSectionContentProps {
   className?: string;
 }
@@ -17,14 +16,16 @@ function AboutSectionContent({
   const { t } = useTranslation()
 
   return (
-    <div className={`${aboutSectionContent} ${className}`}>
+    <div
+      className={`${aboutSectionContent} ${className} `}>
       <Title
         label={t('labels.whoWeAre')}
         className={`${aboutSectionContent}__title`}
       >
         {t('titles.whyCreatex')}
       </Title>
-      <AboutContentList />
+      <AboutContentList
+        className={`${aboutSectionContent}__list`} />
       <ButtonBasic
         type='link'
         to={routeMap.about.path}

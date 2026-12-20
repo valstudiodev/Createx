@@ -4,6 +4,8 @@ import { SubscribeVariant } from "@/shared/ui/Subscribe/model/subscribe.types";
 import DefaultSubscribe from "@/shared/ui/Subscribe/ui/DefaultSubscribe/DefaultSubscribe";
 import NewsletterSubscribe from "@/shared/ui/Subscribe/ui/NewsletterSubscribe/NewsletterSubscribe";
 import CompactSubscribe from "@/shared/ui/Subscribe/ui/CompactSubscribe/CompactSubscribe";
+import { useRef } from "react";
+import useScrollAnimation from "@/shared/hooks/useScrollAnimation/useScrollAnimation";
 
 interface SubscribeSectionProps {
   variant?: SubscribeVariant;
@@ -15,6 +17,14 @@ function SubscribeSection({
   className = ''
 }: SubscribeSectionProps): React.JSX.Element {
   const subscribeSection = 'subscribe-section'
+
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.2,
+    rootMargin: '0px 0px 0px 0px'
+  })
 
   const variants: Record<SubscribeVariant, React.ReactNode> = {
     default: <DefaultSubscribe />,
@@ -30,9 +40,13 @@ function SubscribeSection({
 
   return (
     <Section className={stylesMixed}>
-      <div className={`${subscribeSection}__inner`}>
+      <div
+        ref={elementRef}
+        className={`${subscribeSection}__inner`}>
         <Container className={`${subscribeSection}__container`}>
-          {variants[variant]}
+          <div className={`${subscribeSection}__body ${isVisible ? 'visible' : ''}`}>
+            {variants[variant]}
+          </div>
         </Container>
       </div>
     </Section>

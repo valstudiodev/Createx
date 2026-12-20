@@ -42,10 +42,11 @@ function CourseGridSquare({
   return (
     <div className={`${courseGridSquare} ${className}`}>
       <ul className={`${courseGridSquare}__list`}>
-        {courses.map((course) => (
+        {courses.map((course, index) => (
           <li
             className={`${courseGridSquare}__item`}
             key={course.id}
+            style={{ '--index': index } as React.CSSProperties}
           >
             <CourseCard course={course} />
           </li>

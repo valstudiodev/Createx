@@ -1,4 +1,3 @@
-import { Section } from '@/shared/primitives';
 import '../styles/singlePost.scss';
 import SinglePostSection from '@/widgets/SinglePost/SinglePostSection/SinglePostSection';
 import SinglePostRecommended from '@/widgets/SinglePost/SinglePostRecommended/SinglePostRecommended';

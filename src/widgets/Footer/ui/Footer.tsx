@@ -7,8 +7,10 @@ import FooterNewsletter from './FooterNewsletter';
 
 function Footer(): React.JSX.Element {
   const classFooter = 'footer'
+
   return (
-    <footer className={classFooter}>
+    <footer
+      className={`${classFooter} `}>
       <Container className={`${classFooter}__container`}>
         <FooterBrand />
         <FooterMenu />

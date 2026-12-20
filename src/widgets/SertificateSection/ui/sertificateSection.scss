@@ -5,11 +5,19 @@
 .sertificate-section {
   @include adaptiveValue('padding-block', 120, 40);
 
-  &__container {
+  &__inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     @include adaptiveValue('gap', 30, 15);
+    translate: 0 toRem(50);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
 
     @media (max-width: toEm(810)) {
       flex-wrap: wrap;

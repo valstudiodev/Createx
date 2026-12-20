@@ -5,6 +5,7 @@ import { Event, EventCardVariant } from '../../model/event-types';
 import EventCardHorizontal from '../EventCardHorizontal/EventCardHorizontal';
 import { useTranslation } from 'react-i18next';
 import { EventViewMode } from '@/features/event/event-filter/model/event-filter.types';
+import { useRef } from 'react';
 
 interface EventGridProps {
   events: Event[];
@@ -23,6 +24,8 @@ function EventGrid({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
   const combinedClasses = [
     eventGrid,
     className,
@@ -31,12 +34,15 @@ function EventGrid({
   ].filter(Boolean).join(' ')
 
   return (
-    <div className={combinedClasses}>
+    <div
+      ref={elementRef}
+      className={combinedClasses}>
       <ul className={`${eventGrid}__list`}>
-        {events.map((event) => (
+        {events.map((event, index) => (
           <li
             key={event.id}
             className={`${eventGrid}__item`}
+            style={{ '--index': index } as React.CSSProperties}
           >
             {viewMode === 'grid' ? (
               <EventCardPreview

@@ -1,13 +1,25 @@
 @use '@/shared/styles/settings/settings' as *;
 @use '@/shared/styles/abstracts/input-mixins' as *;
 @use '@/shared/styles/theme/lightTheme' as *;
-@use '../../../shared/styles/mixins/grid' as *;
+@use '@/shared/styles/mixins/grid' as *;
 
 .advantages-section {
   @include adaptiveValue('padding-top', 90, 30);
   @include adaptiveValue('padding-bottom', 120, 30);
 
   &__container {}
+
+  &__inner {
+    translate: 0 toRem(50);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
 
   &__title {
     @include adaptiveValue('font-size', 46, 32);
@@ -25,6 +37,15 @@
 
   &__item {
     flex-grow: 1;
+    translate: 0 toRem(20);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      translate: 0 0;
+      opacity: 1;
+    }
   }
 
   @media (max-width: toEm(540)) {
@@ -62,10 +83,6 @@
 
   }
 
-  @include input('touch') {
-    border-color: var(--color-primary);
-  }
-
   @include input('keyboard') {
     offset: toRem(2);
   }
@@ -88,6 +105,14 @@
     align-items: flex-start;
     gap: toRem(24);
     flex: 0 1 toRem(495);
+    translate: toRem(-40) 0;
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
 
     @media (max-width: toEm(768)) {
       flex: 100%;
@@ -110,6 +135,14 @@
   &__image {
     aspect-ratio: 600 / 440;
     flex: 0 1 toRem(600);
+    opacity: 0;
+    translate: 0 toRem(30);
+    transition: opacity 0.7s ease, translate 0.7s ease;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
 
     img {
       width: 100%;

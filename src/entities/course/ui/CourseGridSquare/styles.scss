@@ -13,6 +13,15 @@
   &__item {
     height: 100%;
     width: 100%;
+    translate: 0 toRem(30);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      translate: 0 0;
+      opacity: 1;
+    }
   }
 
   &__loading {

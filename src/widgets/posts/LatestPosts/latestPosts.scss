@@ -6,7 +6,16 @@
   @include adaptiveValue('padding-top', 120, 30);
   @include adaptiveValue('padding-bottom', 180, 40);
 
-  &__container {}
+  &__inner {
+    translate: 0 toRem(50);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
 
   &__headline {
 

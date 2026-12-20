@@ -15,15 +15,18 @@ function PostList({
   const postList = 'post-list'
 
   return (
-    <div className={`${postList} ${className}`}>
-      {posts.map((post) => (
-        <PostCard
+    <ul className={`${postList} ${className}`}>
+      {posts.map((post, index) => (
+        <li
           key={post.id}
-          post={post}
-        // actions={renderActions?.(post) ?? []}
-        />
+          className={`${postList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
+        >
+          <PostCard post={post} />
+        </li>
+
       ))}
-    </div>
+    </ul>
   );
 }
 

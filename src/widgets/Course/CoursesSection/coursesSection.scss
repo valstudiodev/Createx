@@ -7,7 +7,16 @@
   @include adaptiveValue('padding-top', 200, 150);
   @include adaptiveValue('padding-bottom', 226, 50);
 
-  &__container {}
+  &__inner {
+    translate: 0 toRem(20);
+    opacity: 0;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
 
   &__title {
     @include adaptiveValue('font-size', 46, 32);

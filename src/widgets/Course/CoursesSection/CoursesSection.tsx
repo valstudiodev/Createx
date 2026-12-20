@@ -6,12 +6,13 @@ import { useTranslation } from 'react-i18next';
 import CoursesFilterToolbar from '@/widgets/Courses/ui/CoursesFilterToolbar';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectCourses, selectCoursesError, selectCoursesLoading } from '@/entities/course/model/courseSelector';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCourses } from '@/entities/course/model/courseThunk';
 import { CourseFilterCategory } from '@/features/course/course-filter/model/course-filter.types';
 import { getCourseCategoryCounts } from '@/features/course/course-filter/lib/getCourseCategoryCounts';
 import { useSearchParams } from 'react-router';
 import { isCourseCategory } from '@/entities/course-program/model/course-program.types';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface CoursesSectionProps {
   className?: string;
@@ -24,6 +25,14 @@ function CoursesSection({
 
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.2,
+    rootMargin: '0px 0px 0px 0px'
+  })
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -89,26 +98,30 @@ function CoursesSection({
   return (
     <Section className={`${coursesSection} ${className}`}>
       <Container className={`${coursesSection}__container`}>
-        <Title
-          label={t('labels.enjoyYourStudying')}
-          variant="centered"
-          className={`${coursesSection}__title`}
-        >
-          {t('titles.ourOnlineCourses')}
-        </Title>
+        <div
+          ref={elementRef}
+          className={`${coursesSection}__inner ${isVisible ? 'visible' : ''}`}>
+          <Title
+            label={t('labels.enjoyYourStudying')}
+            variant="centered"
+            className={`${coursesSection}__title`}
+          >
+            {t('titles.ourOnlineCourses')}
+          </Title>
 
-        <CoursesFilterToolbar
-          categoryCount={categoryCounts}
-          activeCategory={activeCategory}
-          searchQuery={searchQuery}
-          onFilterChange={handleFilterChange}
-        />
+          <CoursesFilterToolbar
+            categoryCount={categoryCounts}
+            activeCategory={activeCategory}
+            searchQuery={searchQuery}
+            onFilterChange={handleFilterChange}
+          />
 
-        <CourseGridSquare
-          courses={filteredCourses}
-          loading={coursesLoading}
-          error={error}
-        />
+          <CourseGridSquare
+            courses={filteredCourses}
+            loading={coursesLoading}
+            error={error}
+          />
+        </div>
       </Container>
     </Section>
   );

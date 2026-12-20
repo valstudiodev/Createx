@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 interface UseScrollAnimationProps {
-  ref: React.RefObject<HTMLDivElement | null>;
+  ref: React.RefObject<HTMLElement | null>;
   threshold?: number
   rootMargin?: string
 }

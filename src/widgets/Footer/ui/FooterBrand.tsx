@@ -2,15 +2,26 @@ import { useTranslation } from "react-i18next";
 import '../styles/footer.scss';
 import { Link } from "react-router";
 import { routeMap } from "@/app/routes/routeMap";
+import useScrollAnimation from "@/shared/hooks/useScrollAnimation/useScrollAnimation";
+import { useRef } from "react";
 
 function FooterBrand(): React.JSX.Element {
   const footerBrand = 'footer-brand'
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.5,
+    rootMargin: '100px 0px 0px 0px'
+  })
+
   return (
-    <div className={footerBrand}>
-      {/* <Logo className={`${footerBrand}__logo`} /> */}
+    <div
+      ref={elementRef}
+      className={`${footerBrand} ${isVisible ? 'visible' : ''}`}>
       <Link to={routeMap.home.path}>
         <svg xmlns="http://www.w3.org/2000/svg" width="130" height="22" viewBox="0 0 130 22" fill="none">
           <g clip-path="url(#clip0_4601_671)">

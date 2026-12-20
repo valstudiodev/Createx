@@ -15,8 +15,6 @@
   transition: translate 0.3s, box-shadow 0.3s;
   will-change: translate, box-shadow;
 
-  &:focus-within {}
-
   &__image {
     aspect-ratio: 390 / 240;
 
