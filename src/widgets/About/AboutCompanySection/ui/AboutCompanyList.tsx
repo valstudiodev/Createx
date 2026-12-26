@@ -10,10 +10,11 @@ function AboutCompanyList({
   const aboutCompanyList = 'about-company-list'
   return (
     <ul className={`${aboutCompanyList} ${className}`}>
-      {companyItems.map((item) => (
+      {companyItems.map((item, index) => (
         <li
           key={item.id}
           className={`${aboutCompanyList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <img
             className={`${aboutCompanyList}__image`}

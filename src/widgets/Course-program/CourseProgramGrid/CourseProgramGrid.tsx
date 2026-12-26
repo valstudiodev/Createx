@@ -15,13 +15,13 @@ function CourseProgramGrid({
 
   return (
     <ul className={`${courseProgramGrid} ${className}`}>
-      {coursePrograms.map((course) => (
+      {coursePrograms.map((course, index) => (
         <li
           key={course.id}
           className={`${courseProgramGrid}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <CourseProgramCard courseProgram={course} />
-
         </li>
       ))}
 

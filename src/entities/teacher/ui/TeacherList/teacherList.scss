@@ -16,6 +16,16 @@
   }
 
   &__item {
+    opacity: 0;
+    translate: toRem(-8) 0;
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    transition-delay: calc(var(--index) * 200ms);
+    will-change: translate, opacity;
+
+    .visible & {
+      opacity: 1;
+      translate: 0 0;
+    }
 
     @media (max-width: toEm(579)) {
       flex: 0 0 toRem(235);

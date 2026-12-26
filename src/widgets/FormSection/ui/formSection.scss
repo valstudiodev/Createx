@@ -4,12 +4,20 @@
 
 .form-section {
 
-
   &__container {
     display: flex;
     align-items: center;
     justify-content: space-between;
     @include adaptiveValue('gap', 30, 15);
+    opacity: 0;
+    translate: 0 toRem(40);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 
   &--request {

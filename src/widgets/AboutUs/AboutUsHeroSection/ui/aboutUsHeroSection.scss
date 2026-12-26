@@ -3,8 +3,9 @@
 @use '@/shared/styles/theme/lightTheme' as *;
 
 .about-us-hero-section {
-  @include adaptiveValue('padding-top', 200, 150);
+  @include adaptiveValue('padding-top', 250, 150);
   @include adaptiveValue('padding-bottom', 90, 30);
+  height: 100dvh;
 
   &__container {
     display: flex;

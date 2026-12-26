@@ -5,4 +5,16 @@
 
 .event-teacher-details {
   @include adaptiveValue('padding-block', 90, 30);
+
+  &__container {
+    opacity: 0;
+    translate: 0 toRem(40);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 }

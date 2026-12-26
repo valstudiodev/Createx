@@ -15,10 +15,11 @@ function TeacherList({
 
   return (
     <ul className={`${teacherList} ${className}`}>
-      {teachers.map((teacher) => (
+      {teachers.map((teacher, index) => (
         <li
           key={teacher.id}
           className={`${teacherList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <TeacherCard teacher={teacher} />
         </li>

@@ -7,13 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectEvents, selectEventsError, selectEventsLoading, selectLatestEventsLoaded } from '@/entities/event/model/eventSelector';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchEvents } from '@/entities/event/model/eventThunk';
 import EventsToolbar from '../eventsToolbar/EventsToolbar';
 import { EventFilters } from '@/features/event/event-filter/model/event-filter.types';
 import { DEFAULT_EVENT_FILTERS } from '@/features/event/event-filter/model/constants';
 import { filterEvents } from '@/features/event/event-filter/lib/filterEvents';
 import { paginateEvents } from '@/features/event/event-filter/lib/paginateEvents';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface EventsSectionProps {
   variant: EventCardVariant;
@@ -85,7 +86,8 @@ function EventsSection({
 
   return (
     <Section className={`${eventsSection} ${className}`}>
-      <Container className={`${eventsSection}__container`}>
+      <Container
+        className={`${eventsSection}__container`}>
         <Title
           label={t('labels.ourEvents')}
           variant='centered'

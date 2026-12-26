@@ -24,7 +24,7 @@ function EventGrid({
 
   const { t } = useTranslation()
 
-  const elementRef = useRef<HTMLDivElement>(null)
+  // const elementRef = useRef<HTMLDivElement>(null)
 
   const combinedClasses = [
     eventGrid,
@@ -34,9 +34,7 @@ function EventGrid({
   ].filter(Boolean).join(' ')
 
   return (
-    <div
-      ref={elementRef}
-      className={combinedClasses}>
+    <div className={combinedClasses}>
       <ul className={`${eventGrid}__list`}>
         {events.map((event, index) => (
           <li

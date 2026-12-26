@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { ButtonBasic } from '@/shared/ui/Button';
 import aboutUsImageHero from "../assets/aboutUs-hero-img.png";
 import { routeMap } from '@/app/routes/routeMap';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface AboutUsHeroSectionProps {
   className?: string;
@@ -17,10 +19,20 @@ function AboutUsHeroSection({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.3,
+    rootMargin: '0px 0px 0px 0px'
+  })
+
   return (
     <Section className={`${aboutUsHeroSection} ${className}`}>
       <Container className={`${aboutUsHeroSection}__container`}>
-        <div className={`${aboutUsHeroSection}__body`}>
+        <div
+          ref={elementRef}
+          className={`${aboutUsHeroSection}__body  ${isVisible ? 'visible' : ''}`}>
           <Title
             label={t('labels.aboutUs')}
             className={`${aboutUsHeroSection}__title`}

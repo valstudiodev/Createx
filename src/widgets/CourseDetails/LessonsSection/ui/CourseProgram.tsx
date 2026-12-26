@@ -5,6 +5,8 @@ import { Title } from '@/shared/ui';
 import { useTranslation } from 'react-i18next';
 import { Accordion } from '@/shared/ui/Accordion';
 import { AccordionItem } from '@/entities/event/model/event-types';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface CourseProgramProps {
   items: AccordionItem[];
@@ -19,9 +21,19 @@ function CourseProgram({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.3,
+    rootMargin: '0px 0px 0px 0px'
+  })
+
   return (
     <Section className={`${courseProgram} ${className}`}>
-      <Container className={`${courseProgram}__container`}>
+      <Container
+        ref={elementRef}
+        className={`${courseProgram}__container ${isVisible ? 'visible' : ''}`}>
         <div className={`${courseProgram}__content`}>
           <Title
             label={t('labels.courseProgram')}

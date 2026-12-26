@@ -20,6 +20,7 @@ function StudyingProcessList({
         <li
           key={item.id}
           className={`${studyingProcessList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <div className={studyingProcessItem}>
             <div className={`${studyingProcessItem}__body`}>

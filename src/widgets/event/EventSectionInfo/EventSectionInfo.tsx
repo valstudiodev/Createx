@@ -1,7 +1,9 @@
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 import './eventSectionInfo.scss';
 import { EventFullDetails } from '@/entities/event/model/event-types';
 import { Container, Section } from '@/shared/primitives';
 import { Title } from '@/shared/ui';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 function EventSectionInfo({
@@ -11,9 +13,19 @@ function EventSectionInfo({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.3,
+    rootMargin: '0px 0px 0px 0px'
+  })
+
   return (
     <Section className={eventSectionInfo}>
-      <Container className={`${eventSectionInfo}__container`}>
+      <Container
+        ref={elementRef}
+        className={`${eventSectionInfo}__container ${isVisible ? 'visible' : ''}`}>
         <div className={`${eventSectionInfo}__content`}>
           <Title
             label={t('labels.forWhom')}
@@ -28,6 +40,7 @@ function EventSectionInfo({
               <li
                 key={index}
                 className={`${eventSectionInfo}__item`}
+                style={{ '--index': index } as React.CSSProperties}
               >
                 <span
                   aria-hidden='true'

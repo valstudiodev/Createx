@@ -124,7 +124,7 @@
 
 .about-section-content {
   flex: 0 1 toRem(390);
-  transform: translateX(toRem(50));
+  transform: translateY(toRem(50));
   opacity: 0;
   transition: opacity 0.8s ease, transform 0.8s ease;
 

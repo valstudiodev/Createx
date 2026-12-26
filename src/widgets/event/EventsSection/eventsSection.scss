@@ -7,9 +7,6 @@
   @include adaptiveValue('padding-top', 200, 150);
   @include adaptiveValue('padding-bottom', 266, 50);
 
-
-  &__container {}
-
   &__loading {
     display: flex;
     justify-content: center;

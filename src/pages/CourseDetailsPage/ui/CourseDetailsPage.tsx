@@ -74,11 +74,11 @@ function CourseDetailsPage(): React.JSX.Element {
         title={t('titles.userExperience')}
         label={t('labels.course')}
       />
-      <CourseAboutWrap course={course} />
-      <TeacherDetailsCourse teacherId={course.teacherId} />
+      {/* <CourseAboutWrap course={course} /> */}
+      {/* <TeacherDetailsCourse teacherId={course.teacherId} /> */}
 
-      <LearningProcess />
-      <DiscountSection courseId={course.id} />
+      {/* <LearningProcess /> */}
+      {/* <DiscountSection courseId={course.id} /> */}
 
       <BenefitSection />
       <CourseProgram items={course.details.courseProgram} />

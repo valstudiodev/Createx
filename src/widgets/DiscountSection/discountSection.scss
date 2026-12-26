@@ -6,7 +6,7 @@
 .discount-section {
   @include adaptiveValue('padding-block', 90, 30);
 
-  &__container {
+  &__inner {
     position: relative;
     overflow: hidden;
     border-radius: toRem(4);
@@ -23,6 +23,18 @@
       height: 100%;
       z-index: -2;
       pointer-events: none;
+    }
+
+    opacity: 0;
+    translate: 0 toRem(40);
+    transition: opacity 0.6s ease,
+    translate 0.6s ease;
+    will-change: translate,
+    opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 }

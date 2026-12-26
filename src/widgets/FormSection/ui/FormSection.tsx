@@ -5,6 +5,8 @@ import { formSectionConfig } from '../config/formSection.config';
 import { SubmitForm } from '@/features';
 import Title from '@/shared/ui/Title/Title';
 import { Container } from '@/shared/primitives';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 function FormSection({
   type,
@@ -20,11 +22,21 @@ function FormSection({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0.3,
+    rootMargin: '0px 0px 0px 0px'
+  })
+
   const { title, label, image } = formSectionConfig[type]
 
   return (
     <section className={stylesCombined}>
-      <Container className={`${formSection}__container`}>
+      <Container
+        ref={elementRef}
+        className={`${formSection}__container ${isVisible ? 'visible' : ''}`}>
         <div className={`${formSection}__body`}>
           <div className={`${formSection}__header`}>
             <Title

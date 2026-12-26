@@ -13,10 +13,11 @@ function ValuesItemsList({
 
   return (
     <ul className={`${valueItemsList} ${className}`}>
-      {valuesItems.map((item) => (
+      {valuesItems.map((item, index) => (
         <li
           key={item.id}
           className={`${valueItemsList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <ValueItem item={item} />
         </li>

@@ -5,7 +5,17 @@
 .course-program-section {
   @include adaptiveValue('padding-block', 90, 30);
 
-  &__container {}
+  &__inner {
+    opacity: 0;
+    translate: 0 toRem(20);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 
   &__heading {
     @include adaptiveValue('margin-bottom', 60, 30);

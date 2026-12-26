@@ -19,6 +19,16 @@
     justify-content: space-between;
     @include adaptiveValue('gap', 30, 15);
 
+    opacity: 0;
+    translate: 0 toRem(30);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
     @media (max-width: toEm(768)) {
       flex-direction: column;
     }
@@ -67,6 +77,16 @@
     display: flex;
     align-items: flex-start;
     @include adaptiveValue('gap', 16, 8);
+    opacity: 0;
+    translate: 0 toRem(20);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    transition-delay: calc(var(--index) * 100ms);
+    will-change: translate, opacity;
+
+    .visible & {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 
   &__icon {

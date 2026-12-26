@@ -37,6 +37,7 @@ function RecommendedCourses({
     setIsEnd(swiper.isEnd)
   }
 
+
   if (loading) {
     return (
       <div className={`${recommendedCourses}__loading`}>
@@ -52,7 +53,7 @@ function RecommendedCourses({
   }
 
   return (
-    <Section className={`${recommendedCourses} ${className}`}>
+    <Section className={`${recommendedCourses} ${className}  `}>
       <Container className={`${recommendedCourses}__container`}>
         <Headline
           label={t('labels.checkOtherCourses')}

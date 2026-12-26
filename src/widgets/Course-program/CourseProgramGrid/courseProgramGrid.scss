@@ -7,7 +7,17 @@
   @include grid-adaptive($size: toRem(290));
   @include adaptiveValue('gap', 30, 15);
 
-  &__item {}
+  &__item {
+    opacity: 0;
+    translate: 0 toRem(10);
+    transition: opacity 0.4s ease, translate 0.4s ease;
+    transition-delay: calc(var(--index) * 200ms);
+
+    .visible & {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 
   &__placeholder {
     aspect-ratio: 1;

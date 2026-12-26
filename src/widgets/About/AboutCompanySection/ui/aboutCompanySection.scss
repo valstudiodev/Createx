@@ -8,7 +8,17 @@
   @include adaptiveValue('padding-bottom', 80, 30);
   background-color: var(--color-gray-200);
 
-  &__container {}
+  &__inner {
+    opacity: 0;
+    translate: 0 toRem(40);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
 
   &__title {
     @include adaptiveValue('margin-bottom', 60, 20);
@@ -26,19 +36,21 @@
   @include adaptiveValue('column-gap', 30, 15);
   @include adaptiveValue('row-gap', 20, 10);
 
-  // @media (max-width: toEm(386)) {
-  //   display: flex;
-  //   overflow: auto;
-
-  // }
-
   &__image {
-    // width: 100%;
-    // height: 100%;
     object-fit: cover;
   }
 
   &__item {
     width: 100%;
+    opacity: 0;
+    translate: toRem(-8) 0;
+    transition: opacity 0.4s ease, translate 0.4s ease;
+    transition-delay: calc(var(--index) * 100ms);
+    will-change: translate, opacity;
+
+    .visible & {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }

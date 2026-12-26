@@ -15,6 +15,16 @@
     align-items: flex-start;
     justify-content: space-between;
 
+    opacity: 0;
+    translate: 0 toRem(20);
+    transition: opacity 0.6s ease, translate 0.6s ease;
+    will-change: translate, opacity;
+
+    &.visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
     @media (max-width: toEm(1125)) {
       flex-wrap: wrap;
     }

@@ -17,10 +17,11 @@ function LearningProcessList({
 
   return (
     <ul className={`${learningProcessList} ${className}`}>
-      {learningProcessData.map((item) => (
+      {learningProcessData.map((item, index) => (
         <li
           key={item.id}
           className={`${learningProcessList}__item`}
+          style={{ '--index': index } as React.CSSProperties}
         >
           <div className={`${learningProcessItem}`}>
             <div className={`${learningProcessItem}__top`}>

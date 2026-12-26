@@ -6,6 +6,8 @@ import { Link } from 'react-router';
 import { ButtonBasic } from '@/shared/ui/Button';
 import { useTranslation } from 'react-i18next';
 import { Container, Section } from '@/shared/primitives';
+import { useRef } from 'react';
+import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 function EventSectionAbout({
   event
@@ -14,9 +16,19 @@ function EventSectionAbout({
 
   const { t } = useTranslation()
 
+  const elementRef = useRef<HTMLDivElement>(null)
+
+  const isVisible = useScrollAnimation({
+    ref: elementRef,
+    threshold: 0,
+    rootMargin: '0px 0px 0px 0px'
+  })
+
   return (
     <Section className={eventSectionAbout}>
-      <Container className={`${eventSectionAbout}__container`}>
+      <Container
+        ref={elementRef}
+        className={`${eventSectionAbout}__container ${isVisible ? 'visible' : ''}`}>
         <EventAboutContent
           className={`${eventSectionAbout}__content`}
           event={event} />

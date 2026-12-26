@@ -14,8 +14,6 @@
     min-height: toRem(400);
   }
 
-  &__container {}
-
   &__headline {
     @include adaptiveValue('margin-bottom', 60, 20);
 
