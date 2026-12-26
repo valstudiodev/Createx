@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import"./index-DJevY2kn.js";var t=e();function n({children:e,ref:n,className:r=``}){return(0,t.jsx)(`section`,{ref:n,className:` ${r}`.trim(),children:e})}export{n as t};
