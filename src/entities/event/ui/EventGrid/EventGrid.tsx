@@ -5,7 +5,6 @@ import { Event, EventCardVariant } from '../../model/event-types';
 import EventCardHorizontal from '../EventCardHorizontal/EventCardHorizontal';
 import { useTranslation } from 'react-i18next';
 import { EventViewMode } from '@/features/event/event-filter/model/event-filter.types';
-import { useRef } from 'react';
 
 interface EventGridProps {
   events: Event[];

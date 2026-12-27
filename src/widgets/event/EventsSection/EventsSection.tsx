@@ -7,14 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectEvents, selectEventsError, selectEventsLoading, selectLatestEventsLoaded } from '@/entities/event/model/eventSelector';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchEvents } from '@/entities/event/model/eventThunk';
 import EventsToolbar from '../eventsToolbar/EventsToolbar';
 import { EventFilters } from '@/features/event/event-filter/model/event-filter.types';
 import { DEFAULT_EVENT_FILTERS } from '@/features/event/event-filter/model/constants';
 import { filterEvents } from '@/features/event/event-filter/lib/filterEvents';
 import { paginateEvents } from '@/features/event/event-filter/lib/paginateEvents';
-import useScrollAnimation from '@/shared/hooks/useScrollAnimation/useScrollAnimation';
 
 interface EventsSectionProps {
   variant: EventCardVariant;
@@ -80,9 +79,11 @@ function EventsSection({
     )
   }
 
-  if (filteredEvents.length === 0) {
-    return <WarningMessage message="No events found." />;
-  }
+  const hasEvents = filteredEvents.length > 0
+
+  // if (filteredEvents.length === 0) {
+  //   return <WarningMessage message="No events found." />;
+  // }
 
   return (
     <Section className={`${eventsSection} ${className}`}>
@@ -96,28 +97,34 @@ function EventsSection({
           {t('titles.lecturesWorkshopsMasterclasses')}
         </Title>
 
-        {/* filter */}
-        <EventsToolbar
-          filters={filters}
-          onFiltersChange={(newFilter) => {
-            setFilters(newFilter)
-            onPageChange(1)
-          }}
-        />
+        {hasEvents ? (
+          <>
+            <EventsToolbar
+              filters={filters}
+              onFiltersChange={(newFilter) => {
+                setFilters(newFilter)
+                onPageChange(1)
+              }}
+            />
 
-        <EventGrid
-          events={visibleEvents}
-          variant={variant}
-          viewMode={filters.viewMode}
-          className={`${eventsSection}__grid`}
-        />
+            <EventGrid
+              events={visibleEvents}
+              variant={variant}
+              viewMode={filters.viewMode}
+              className={`${eventsSection}__grid`}
+            />
 
-        {totalPages > 1 && (
-          <Pagination
-            currentPage={currentPage}
-            onPageChange={onPageChange}
-            totalPages={totalPages}
-          />
+            {totalPages > 1 && (
+              <Pagination
+                currentPage={currentPage}
+                onPageChange={onPageChange}
+                totalPages={totalPages}
+              />
+            )}
+          </>
+
+        ) : (
+          <WarningMessage message="No events found." />
         )}
 
       </Container>

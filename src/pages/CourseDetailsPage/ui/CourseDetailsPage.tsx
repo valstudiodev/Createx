@@ -4,7 +4,14 @@ import { useParams } from 'react-router';
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { fetchCourseById, fetchCourses } from '@/entities/course/model/courseThunk';
-import { selectCourse, selectCourseError, selectCourseLoading, selectCourses, selectCoursesLoading, selectRecommendedCourses } from '@/entities/course/model/courseSelector';
+import {
+  selectCourse,
+  selectCourseError,
+  selectCourseLoading,
+  selectCourses,
+  selectCoursesLoading,
+  selectRecommendedCourses
+} from '@/entities/course/model/courseSelector';
 import { SpinnerDefault } from '@/shared/ui';
 import { ErrorMessage, WarningMessage } from '@/shared/ui/Messages';
 import { CourseAboutWrap, RecommendedCourses } from '@/widgets/Course';
@@ -74,11 +81,11 @@ function CourseDetailsPage(): React.JSX.Element {
         title={t('titles.userExperience')}
         label={t('labels.course')}
       />
-      {/* <CourseAboutWrap course={course} /> */}
-      {/* <TeacherDetailsCourse teacherId={course.teacherId} /> */}
+      <CourseAboutWrap course={course} />
+      <TeacherDetailsCourse teacherId={course.teacherId} />
 
-      {/* <LearningProcess /> */}
-      {/* <DiscountSection courseId={course.id} /> */}
+      <LearningProcess />
+      <DiscountSection courseId={course.id} />
 
       <BenefitSection />
       <CourseProgram items={course.details.courseProgram} />
