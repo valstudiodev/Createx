@@ -46,8 +46,6 @@
     }
   }
 
-  &__label {}
-
   &__body {
     display: flex;
     flex-direction: column;
@@ -78,10 +76,6 @@
   .post-card-link {
     margin-top: auto;
   }
-
-  &__info {}
-
-  &__category {}
 
   @include hover {
     .post-card__image {

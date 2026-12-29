@@ -31,7 +31,9 @@ function CourseCategories({
               isActive={activeCategory === category.category}
               amount={categoryCounts[category.category]}
               onClick={() => onCategoryChange(category.category)}
-              label={category.label} />
+              label={category.label}
+              className={`${courseCategories}__btn`}
+            />
           </li>
         ))}
       </ul>

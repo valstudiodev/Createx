@@ -10,9 +10,9 @@
 
   @media (max-width: toEm(750)) {
     display: flex;
-    overflow: auto;
-    padding-inline: toRem(15);
-    margin-inline: toRem(-15);
+    // overflow: auto;
+    // padding-inline: toRem(15);
+    // margin-inline: toRem(-15);
   }
 
   &__list {
@@ -23,7 +23,12 @@
 
     @media (max-width: toEm(901)) {
       justify-content: space-between;
-      flex-wrap: nowrap;
+      // flex-wrap: nowrap;
+    }
+
+    @media (max-width: toEm(401)) {
+      flex-direction: column;
+      width: 100%;
     }
   }
 
@@ -38,5 +43,13 @@
       translate: 0 0;
       opacity: 1;
     }
+
+    @media (max-width: toEm(401)) {
+      width: 100%;
+    }
+  }
+
+  &__btn {
+    // width: 100%;
   }
 }

@@ -14,6 +14,7 @@ import { selectAuthInitialized, selectAuthUser } from '@/features/auth/model/aut
 import LogoutButton from '@/features/auth/logout/ui/LogoutButton';
 import AdminDashboard from '@/shared/ui/AdminDashboard/ui/AdminDashboard';
 import { openAuthModal } from '@/widgets/auth-modal/model/authModalSlice';
+import { routeMap } from '@/app/routes/routeMap';
 
 function MainMenu({
   className = ''
@@ -133,7 +134,8 @@ function MainMenu({
         </ul>
         <div className={`${classMainMenu}__actions`}>
           <ButtonBasic
-            type='button'
+            to={routeMap.contacts.path}
+            type='link'
             size='large'
             className={`${classMainMenu}__btn ${classMainMenu}__btn`}
           >

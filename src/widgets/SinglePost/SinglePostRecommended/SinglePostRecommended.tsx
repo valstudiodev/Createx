@@ -76,45 +76,47 @@ function SinglePostRecommended({
         </Headline>
 
         <div className={`${singlePostRecommended}__slider`}>
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper
-              updateNavigation(swiper)
-            }}
-            breakpoints={{
-              320: {
-                slidesPerView: 1,
-                spaceBetween: 10
-              },
-              420: {
-                slidesPerView: 1.2,
-                spaceBetween: 10
-              },
-              670: {
-                slidesPerView: 1.6,
-                spaceBetween: 15
-              },
-              890: {
-                slidesPerView: 2.2,
-                spaceBetween: 20
-              },
-              1050: {
-                slidesPerView: 3,
-                spaceBetween: 30
-              }
-            }}
-            onSlideChange={updateNavigation}
-            className={`${singlePostRecommended}__swiper mySwiper`}
-          >
-            {posts.map((post) => (
-              <SwiperSlide
-                key={post.id}
-                className={`${singlePostRecommended}__slide`}
-              >
-                <PostCard post={post} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          <div className={`${singlePostRecommended}__slider-wrap`}>
+            <Swiper
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper
+                updateNavigation(swiper)
+              }}
+              breakpoints={{
+                320: {
+                  slidesPerView: 1,
+                  spaceBetween: 10
+                },
+                420: {
+                  slidesPerView: 1.2,
+                  spaceBetween: 10
+                },
+                670: {
+                  slidesPerView: 1.6,
+                  spaceBetween: 15
+                },
+                890: {
+                  slidesPerView: 2.2,
+                  spaceBetween: 20
+                },
+                1050: {
+                  slidesPerView: 3,
+                  spaceBetween: 30
+                }
+              }}
+              onSlideChange={updateNavigation}
+              className={`${singlePostRecommended}__swiper mySwiper`}
+            >
+              {posts.map((post) => (
+                <SwiperSlide
+                  key={post.id}
+                  className={`${singlePostRecommended}__slide`}
+                >
+                  <PostCard post={post} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
         </div>
 
         <ExploreWrap

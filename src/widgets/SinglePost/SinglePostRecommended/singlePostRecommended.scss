@@ -7,9 +7,6 @@
   @include adaptiveValue('padding-top', 120, 30);
   @include adaptiveValue('padding-bottom', 180, 40);
 
-
-  &__container {}
-
   &__headline {
 
     h2 {
@@ -41,9 +38,14 @@
     // text-align: center;
   }
 
-  &__slider {}
+  &__slider-wrap {}
 
   &__swiper {}
 
   .swiper-wrapper {}
+}
+
+.mySwiper {
+  padding: toRem(10);
+  margin: toRem(-10);
 }
